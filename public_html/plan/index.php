@@ -1,12 +1,13 @@
 <?php require dirname(__DIR__, 2) . '/plan-auth.php'; ?>
 <!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="noindex, nofollow, noarchive, nosnippet" /><title>План и акт работ FerratPro</title><link rel="stylesheet" href="../assets/plan.css" /></head><body><main>
 <header class="top"><div><p class="eyebrow">ВНУТРЕННИЙ ДОКУМЕНТ · 25.11.2026</p><h1>План и акт работ FerratPro</h1></div><p class="brand">FERRAT<span>PRO</span></p></header>
-<section class="summary"><div><span>Выполнено</span><b>2 часа 45 минут</b></div><div><span>Запланировано</span><b>47 часов 15 минут</b></div><div><span>Всего по проекту</span><b>50 часов</b></div></section>
+<section class="summary"><div><span>Выполнено</span><b>3 часа 15 минут</b></div><div><span>Запланировано</span><b>46 часов 45 минут</b></div><div><span>Всего по проекту</span><b>50 часов</b></div></section>
 <nav class="document-links" aria-label="Документы проекта"><span>План и акт работ</span><a href="titan-structure.php">Структура сайта</a><a href="research.php">Исследование</a><a href="technical-specification.php">Техническое задание</a></nav>
 <p>Выполненные и запланированные работы собраны в общие тематические группы. Галочка означает выполненную работу, прочерк — задачу из плана.</p>
-<section id="planned" class="group"><h2>План работ</h2><h3>1. Аналитика и структура сайта — 9 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
+<section id="planned" class="group"><h2>План работ</h2><h3>1. Аналитика и структура сайта — 30 мин. выполнено · 9 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>4</td><td>Исследование конкурентов, позиционирование FerratPro и формулировка УТП</td><td>15 минут</td></tr>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>8</td><td>Подготовка проектной документации: акт, план, исследование и техническое задание</td><td>15 минут</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>12</td><td>Разработка концептуальной схемы нового сайта: информационная архитектура, состав ключевых разделов, логика навигации и пользовательские сценарии</td><td>30 минут</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>1</td><td>Уточнение целей сайта и приоритетных действий посетителя</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>2</td><td>Определение розничной, оптовой аудитории и аудитории СТО</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>3</td><td>Детализация УТП FerratPro и правил его использования на сайте</td><td>1</td></tr>
@@ -67,7 +68,7 @@
 <tr><td class="status" aria-label="Не выполнено">—</td><td>39</td><td>Проверка форм, контактов, мессенджеров и пользовательских сценариев</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>40</td><td>Исправление HTTP→HTTPS-редиректа, проверка отображения и скорости загрузки</td><td>0,75</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>41</td><td>Финальный запуск, мониторинг и исправление первичных замечаний</td><td>0,75</td></tr>
-<tr><td class="status" aria-label="Не выполнено">—</td><td>42</td><td>Резерв на доработки по итогам согласований, тестирования и запуска</td><td>7,75</td></tr>
+<tr><td class="status" aria-label="Не выполнено">—</td><td>42</td><td>Резерв на доработки по итогам согласований, тестирования и запуска</td><td>7,25</td></tr>
 </tbody></table></section>
-<section class="group"><h3>Итоги проекта</h3><table><tbody><tr><td>Выполнено</td><td>2 часа 45 минут</td></tr><tr><td>Запланировано</td><td>47 часов 15 минут</td></tr><tr class="total"><td>Всего</td><td>50 часов</td></tr></tbody></table></section>
+<section class="group"><h3>Итоги проекта</h3><table><tbody><tr><td>Выполнено</td><td>3 часа 15 минут</td></tr><tr><td>Запланировано</td><td>46 часов 45 минут</td></tr><tr class="total"><td>Всего</td><td>50 часов</td></tr></tbody></table></section>
 <p class="note">Страница не добавлена в меню, закрыта от индексации и предназначена для рабочего учёта проекта.</p></main></body></html>
