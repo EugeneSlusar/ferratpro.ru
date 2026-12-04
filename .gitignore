@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.service-account.json
+credentials/
+secrets/
+documents/Номенклатура_FerratPro_черновик_для_согласования.csv
+documents/Номенклатура_FerratPro_черновик_для_согласования.json
