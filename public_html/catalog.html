@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Предварительная структура каталога выхлопных деталей FerratPro: поиск по названию, категориям и моделям автомобилей." />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Каталог деталей — FerratPro</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/catalog-page.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="/">FERRAT<span>PRO</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="/">Главная</a>
+        <a href="/catalog.html" aria-current="page">Каталог</a>
+        <a href="/#production">Производство</a>
+        <a href="/#contacts">Контакты</a>
+      </nav>
+      <a class="phone" href="/#contacts">Контакты →</a>
+    </header>
+    <main>
+      <section class="catalog-heading">
+        <p class="eyebrow">FERRATPRO · КАТАЛОГ</p>
+        <h1>Подбор выхлопных деталей</h1>
+        <p>Категории, модели автомобилей и параметры изделий — в одном каталоге.</p>
+        <p class="review-notice"><strong>Каталог на согласовании.</strong> Позиции отражают предварительную структуру ассортимента, но не подтверждают производство или наличие у FerratPro. Совместимость и технические параметры уточняйте перед заказом. Цены и онлайн-оплата пока недоступны.</p>
+      </section>
+      <section class="catalog-workspace" aria-label="Товары">
+        <form class="catalog-filters" id="catalog-filters" role="search">
+          <label>Поиск по названию и параметрам
+            <input id="catalog-query" type="search" placeholder="Например, глушитель Веста или гофра 50×150" autocomplete="off" />
+          </label>
+          <label>Категория
+            <select id="catalog-category"><option value="">Все категории</option></select>
+          </label>
+          <label>Автомобиль
+            <select id="catalog-vehicle"><option value="">Все автомобили</option></select>
+          </label>
+          <button type="reset" class="reset-button">Сбросить фильтры</button>
+        </form>
+        <div class="catalog-results">
+          <p id="catalog-count" role="status" aria-live="polite">Загрузка каталога…</p>
+          <div class="review-grid" id="catalog-grid"></div>
+          <button class="button load-more" id="catalog-more" type="button" hidden>Показать ещё</button>
+        </div>
+      </section>
+      <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title">
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Закрыть карточку">×</button>
+        <p class="eyebrow" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="review-note">Карточка для предварительного подбора. Данные и наличие требуют подтверждения FerratPro.</p>
+        <div id="dialog-details"></div>
+        <a class="button" href="/#contacts">Уточнить у FerratPro</a>
+      </dialog>
+    </main>
+    <footer>© FerratPro · Предварительная версия каталога</footer>
+    <script src="assets/catalog-page.js" defer></script>
+  </body>
+</html>

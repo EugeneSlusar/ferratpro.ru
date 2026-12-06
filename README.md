@@ -76,6 +76,8 @@ Ozon может менять цены и персонализировать их
 Все публичные файлы находятся в `public_html/`:
 
 - `public_html/index.html` — главная страница;
+- `public_html/catalog.html` — предварительный каталог с поиском и фильтрами;
+- `public_html/assets/catalog-review.json` — обезличенные черновые карточки без цен, наличия, фотографий и артикулов конкурента;
 - `public_html/assets/styles.css` — стили;
 - `public_html/assets/catalog.js` — данные товарного каталога;
 - `public_html/assets/products/` — изображения товаров.
