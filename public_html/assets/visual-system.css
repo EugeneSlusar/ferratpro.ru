@@ -194,6 +194,15 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 .review-body button { padding-top:16px; text-decoration:none; }
 .review-body button:hover { color:#72911c; }
 .product-dialog { border-radius:var(--radius); }
+.site-footer { display:grid; grid-template-columns:minmax(0,2fr) repeat(2,minmax(150px,1fr)); gap:28px; padding:56px max(6vw,calc((100vw - 1320px)/2)) 30px; }
+.site-footer .footer-brand { color:#fff; font-size:25px; letter-spacing:-.05em; }
+.site-footer .footer-brand span { color:var(--acid); }
+.site-footer p { max-width:370px; color:#b6c4b8; line-height:1.55; }
+.site-footer nav { display:flex; flex-direction:column; align-items:start; gap:13px; }
+.site-footer nav strong { margin-bottom:5px; color:#fff; font-size:15px; }
+.site-footer nav a { color:#c6d5c8; text-decoration:none; }
+.site-footer nav a:hover { color:var(--acid); }
+.site-footer small { grid-column:1/-1; padding-top:20px; border-top:1px solid #485b4e; color:#aab4ae; }
 
 /* Matches the gentle scroll reveal on orgbox.net, without hiding content when JS is off. */
 .reveal-ready .scroll-reveal {
@@ -216,6 +225,8 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero { grid-template-columns:minmax(0,1fr) minmax(260px,.75fr); }
 }
 @media (max-width:850px) {
+  .site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .site-footer > div { grid-column:1/-1; }
   .header { flex-wrap:wrap; }
   .header-search { order:4; flex-basis:100%; max-width:none; }
   .header .phone { margin-left:auto; }
@@ -223,6 +234,8 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero-art { height:310px; }
 }
 @media (max-width:520px) {
+  .site-footer { grid-template-columns:1fr; }
+  .site-footer > div { grid-column:auto; }
   .header { gap:10px; }
   .header .logo { font-size:22px; }
   .header .header-catalog { margin-left:auto; padding:10px 12px; }
