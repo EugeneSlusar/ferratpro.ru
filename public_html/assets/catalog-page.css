@@ -17,6 +17,8 @@
 .review-body .article { margin:0 0 10px; }
 .review-body p { font-size:13px; color:#506057; }
 .review-body button { align-self:start; margin-top:auto; padding:10px 0 0; border:0; background:transparent; color:#304036; font:inherit; font-weight:bold; cursor:pointer; text-decoration:underline; }
+.review-body .review-price { color:#141a19; font-size:19px; font-weight:700; }
+.review-body .review-link { align-self:start; margin-top:auto; padding-top:14px; color:#304036; font-weight:bold; text-decoration:underline; }
 .load-more { display:block; margin:30px auto 0; }
 .load-more[hidden] { display:none; }
 .product-dialog { width:min(660px,calc(100% - 24px)); max-height:85vh; padding:30px; border:0; box-shadow:0 18px 70px #0007; }

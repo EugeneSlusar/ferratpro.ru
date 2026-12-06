@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Товар — FerratPro</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/visual-system.css" />
+    <link rel="stylesheet" href="assets/product-page.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="/">FERRAT<span>PRO</span></a>
+      <a class="header-catalog" href="/catalog.html">☰ Каталог</a>
+      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/#contacts">Контакты</a></nav>
+      <a class="phone" href="/cart.html">Корзина →</a>
+    </header>
+    <main class="product-page">
+      <nav class="breadcrumbs" aria-label="Путь"><a href="/">Главная</a><span> / </span><a href="/catalog.html">Каталог</a><span> / </span><span id="product-crumb">Товар</span></nav>
+      <p class="product-message" id="product-message" role="status">Загружаем карточку…</p>
+      <article id="product-content" hidden>
+        <p class="eyebrow" id="product-category"></p>
+        <h1 id="product-title"></h1>
+        <div class="product-layout">
+          <div class="product-media">
+            <img src="assets/visual/category-exhaust.webp" alt="" width="1200" height="900" />
+            <p>Концептуальная иллюстрация категории. Не фотография этого товара.</p>
+          </div>
+          <aside class="product-offer">
+            <span class="review-status" id="product-status"></span>
+            <p class="product-sku" id="product-sku"></p>
+            <p class="product-price" id="product-price"></p>
+            <p id="product-availability"></p>
+            <label class="quantity-label" for="product-quantity">Количество
+              <input id="product-quantity" type="number" min="1" max="99" value="1" inputmode="numeric" />
+            </label>
+            <button type="button" id="add-to-cart" class="button" disabled>Добавить в корзину</button>
+            <p id="cart-message" role="status"></p>
+            <a href="/cart.html">Перейти в корзину →</a>
+            <p class="product-disclaimer">Ассортимент и применимость черновых позиций требуют подтверждения. Заказ и онлайн-оплата пока не доступны.</p>
+          </aside>
+        </div>
+        <div class="product-information">
+          <section><h2>Описание</h2><p id="product-description"></p></section>
+          <section><h2>Характеристики</h2><dl id="product-specs"></dl></section>
+          <section><h2>Применимость</h2><p id="product-fitment"></p></section>
+          <section><h2>Доставка и оплата</h2><p>Условия доставки и оплаты уточняются. Перед заказом свяжитесь с FerratPro и подтвердите параметры детали.</p><a href="/#contacts">Контакты →</a></section>
+        </div>
+      </article>
+    </main>
+    <footer>© FerratPro · Предварительный каталог · <a href="/catalog.html">Вернуться к каталогу</a></footer>
+    <script src="assets/product-page.js" defer></script>
+  </body>
+</html>

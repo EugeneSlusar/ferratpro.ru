@@ -21,10 +21,10 @@ try {
     require_once $root . '/scripts/catalog_db.php';
     $db = catalogConnection(dbSettings($root . '/.env'));
 
-    // Whitelist only public review fields. In particular, never serve
-    // source_sku, source_url, source_price_rub or private FerratPro stock.
+    // Whitelist public fields. Source prices/SKUs and exact stock stay private.
     $products = $db->query(<<<'SQL'
 SELECT p.id, p.name, p.description, p.dimensions_json, p.specs_json, p.years_json,
+       p.approval_status, p.ferrat_sku, p.price_rub, p.stock_quantity,
        c.name AS category
 FROM catalog_products p
 JOIN catalog_categories c ON c.id = p.category_id
@@ -54,6 +54,13 @@ SQL)->fetchAll();
             'years' => json_decode($product['years_json'], true, 512, JSON_THROW_ON_ERROR),
             'dimensions' => json_decode($product['dimensions_json'], true, 512, JSON_THROW_ON_ERROR),
             'specs' => json_decode($product['specs_json'], true, 512, JSON_THROW_ON_ERROR),
+            'approved' => $product['approval_status'] === 'approved',
+            'sku' => $product['approval_status'] === 'approved' ? $product['ferrat_sku'] : null,
+            'price_rub' => $product['approval_status'] === 'approved' && $product['price_rub'] !== null
+                ? (float)$product['price_rub'] : null,
+            'available' => $product['approval_status'] === 'approved'
+                && $product['price_rub'] !== null && (float)$product['price_rub'] > 0
+                && $product['stock_quantity'] !== null && (int)$product['stock_quantity'] > 0,
         ];
     }
     echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);

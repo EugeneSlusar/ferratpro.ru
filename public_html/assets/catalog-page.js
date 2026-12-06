@@ -6,8 +6,6 @@
   const grid = document.querySelector('#catalog-grid');
   const count = document.querySelector('#catalog-count');
   const more = document.querySelector('#catalog-more');
-  const dialog = document.querySelector('#product-dialog');
-  const details = document.querySelector('#dialog-details');
   const PAGE_SIZE = 24;
   const modelNames = {
     priora:'LADA Priora',kalina:'LADA Kalina',granta:'LADA Granta',vesta:'LADA Vesta',
@@ -32,9 +30,11 @@
     visual.dataset.kind = /гофр/i.test(product.category) ? 'flex' :
       /глушител|резонатор/i.test(product.category) ? 'muffler' :
       /пламегасител|катализатор/i.test(product.category) ? 'core' : 'part';
-    const shape = document.createElement('span');
-    shape.className = 'review-shape';
-    shape.setAttribute('aria-hidden', 'true');
+    const shape = document.createElement('img');
+    shape.className = 'category-image';
+    shape.src = 'assets/visual/category-exhaust.webp';
+    shape.alt = '';
+    shape.loading = 'lazy';
     const placeholder = document.createElement('small');
     placeholder.textContent = 'Схема категории · фото товара ожидается';
     visual.append(shape, placeholder);
@@ -45,7 +45,7 @@
     categoryText.textContent = product.category;
     const status = document.createElement('span');
     status.className = 'review-status';
-    status.textContent = 'На согласовании';
+    status.textContent = product.approved ? 'Подтверждён FerratPro' : 'На согласовании';
     const title = document.createElement('h2');
     title.textContent = product.name;
     const fit = document.createElement('p');
@@ -54,11 +54,16 @@
       : 'Применимость уточняется';
     const dimensions = document.createElement('p');
     dimensions.textContent = product.dimensions.length ? product.dimensions.join(' · ') : 'Размеры уточняются';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Характеристики →';
-    button.addEventListener('click', () => showProduct(product));
-    body.append(categoryText, title, fit, dimensions, status, button);
+    const price = document.createElement('p');
+    price.className = 'review-price';
+    price.textContent = product.price_rub != null
+      ? new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 }).format(product.price_rub)
+      : 'Цена уточняется';
+    const button = document.createElement('a');
+    button.className = 'review-link';
+    button.href = 'product.html?id=' + encodeURIComponent(product.id);
+    button.textContent = 'Подробнее о товаре →';
+    body.append(categoryText, title, fit, dimensions, status, price, button);
     article.append(visual, body);
     return article;
   }
@@ -86,30 +91,6 @@
     render();
   }
 
-  function showProduct(product) {
-    document.querySelector('#dialog-category').textContent = product.category;
-    document.querySelector('#dialog-title').textContent = product.name;
-    const list = document.createElement('dl');
-    const addDetail = (label, value) => {
-      const dt = document.createElement('dt');
-      dt.textContent = label;
-      const dd = document.createElement('dd');
-      dd.textContent = value;
-      list.append(dt, dd);
-    };
-    addDetail('Описание', product.description);
-    addDetail('Применимость', product.vehicles.length ? product.vehicles.map(modelName).join(', ') : 'Требует уточнения');
-    if (product.years?.length === 2) {
-      addDetail('Годы по исходным данным', product.years.join('–') + ' (проверить по модификации)');
-    }
-    addDetail('Размеры', product.dimensions.length ? product.dimensions.join('; ') : 'Требуют уточнения');
-    for (const [label, value] of product.specs) addDetail(label, value);
-    details.replaceChildren(list);
-    dialog.showModal();
-  }
-
-  document.querySelector('#dialog-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   query.addEventListener('input', applyFilters);
   category.addEventListener('change', applyFilters);
   vehicle.addEventListener('change', applyFilters);
