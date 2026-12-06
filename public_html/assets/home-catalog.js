@@ -34,6 +34,8 @@
         .map(([name, count]) => tile(name, `${count} предварительных позиций →`, 'catalog.html?category=' + encodeURIComponent(name))));
       models.replaceChildren(...featured.filter(code => byVehicle.has(code))
         .map(code => tile(label(code), `${byVehicle.get(code)} позиций с указанной применимостью →`, 'catalog.html?vehicle=' + encodeURIComponent(code))));
+      window.FerratReveal?.observe(categories, 'a');
+      window.FerratReveal?.observe(models, 'a');
       for (const code of [...byVehicle.keys()].sort((a,b) => label(a).localeCompare(label(b), 'ru'))) {
         select.add(new Option(label(code), code));
       }

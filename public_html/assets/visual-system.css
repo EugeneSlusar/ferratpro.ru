@@ -190,6 +190,16 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 .review-body button:hover { color:#72911c; }
 .product-dialog { border-radius:var(--radius); }
 
+/* Matches the gentle scroll reveal on orgbox.net, without hiding content when JS is off. */
+.reveal-ready .scroll-reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);
+}
+.reveal-ready .scroll-reveal.is-visible { opacity:1; transform:none; }
+.reveal-ready .home-categories a.scroll-reveal.is-visible:hover,
+.reveal-ready .home-models a.scroll-reveal.is-visible:hover { transform:translateY(-3px); }
+
 @media (max-width:1100px) {
   .header nav { display:none; }
   .hero { grid-template-columns:minmax(0,1fr) minmax(260px,.75fr); }
@@ -217,4 +227,5 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  .reveal-ready .scroll-reveal { opacity:1; transform:none; transition:none; }
 }

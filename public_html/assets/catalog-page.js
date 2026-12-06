@@ -65,7 +65,9 @@
 
   function render() {
     const page = filtered.slice(0, visible);
+    window.FerratReveal?.unobserve(grid);
     grid.replaceChildren(...page.map(card));
+    window.FerratReveal?.observe(grid, '.review-card');
     count.textContent = `Найдено ${filtered.length} · Показано ${page.length}`;
     more.hidden = visible >= filtered.length;
   }
