@@ -84,24 +84,25 @@ CREATE TABLE IF NOT EXISTS catalog_product_vehicles (
 SQL);
 }
 
-try {
-    if (!extension_loaded('pdo_mysql')) {
-        throw new RuntimeException('Для импорта требуется расширение PHP pdo_mysql.');
-    }
-    $settings = dbSettings($root . '/.env');
-    $items = json_decode((string)file_get_contents($root . '/data/catalog-seed.json'), true, 512, JSON_THROW_ON_ERROR);
-    if (!is_array($items) || count($items) !== 446) {
-        throw new RuntimeException('Ожидалось 446 позиций в файле data/catalog-seed.json.');
-    }
+function catalogConnection(array $settings): PDO
+{
     $dsn = sprintf(
         'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
         $settings['DB_HOST'], (int)$settings['DB_PORT'], $settings['DB_NAME']
     );
-    $db = new PDO($dsn, $settings['DB_USER'], $settings['DB_PASSWORD'], [
+    return new PDO($dsn, $settings['DB_USER'], $settings['DB_PASSWORD'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_EMULATE_PREPARES => false,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
+}
+
+function importCatalog(PDO $db, string $seedFile): array
+{
+    $items = json_decode((string)file_get_contents($seedFile), true, 512, JSON_THROW_ON_ERROR);
+    if (!is_array($items) || count($items) !== 446) {
+        throw new RuntimeException('Ожидалось 446 позиций в файле data/catalog-seed.json.');
+    }
     createSchema($db);
     $db->beginTransaction();
     $categoryInsert = $db->prepare('INSERT IGNORE INTO catalog_categories (name) VALUES (?)');
@@ -151,16 +152,29 @@ SQL);
     $db->commit();
     $total = (int)$db->query('SELECT COUNT(*) FROM catalog_products')->fetchColumn();
     $totalLinks = (int)$db->query('SELECT COUNT(*) FROM catalog_product_vehicles')->fetchColumn();
-    echo "Импорт завершён: новых товаров {$added}, новых связей {$links}; в БД товаров {$total}, связей {$totalLinks}." . PHP_EOL;
-    echo "Существующие товары и их согласованные данные не перезаписывались." . PHP_EOL;
-} catch (Throwable $error) {
-    if (isset($db) && $db->inTransaction()) {
-        $db->rollBack();
+    return ['added' => $added, 'links_added' => $links, 'products' => $total, 'links' => $totalLinks];
+}
+
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    try {
+        if (!extension_loaded('pdo_mysql')) {
+            throw new RuntimeException('Для импорта требуется расширение PHP pdo_mysql.');
+        }
+        $settings = dbSettings($root . '/.env');
+        $db = catalogConnection($settings);
+        $result = importCatalog($db, $root . '/data/catalog-seed.json');
+        echo "Импорт завершён: новых товаров {$result['added']}, новых связей {$result['links_added']}; "
+            . "в БД товаров {$result['products']}, связей {$result['links']}." . PHP_EOL;
+        echo "Существующие товары и их согласованные данные не перезаписывались." . PHP_EOL;
+    } catch (Throwable $error) {
+        if (isset($db) && $db->inTransaction()) {
+            $db->rollBack();
+        }
+        // Avoid echoing PDO exception details because they may include DSN or credentials.
+        fwrite(STDERR, 'Импорт не выполнен: ' . (
+            $error instanceof PDOException ? 'ошибка подключения или запроса MySQL; проверьте параметры, права и схему БД.'
+                : $error->getMessage()
+        ) . PHP_EOL);
+        exit(1);
     }
-    // Avoid echoing PDO exception details because they may include DSN or credentials.
-    fwrite(STDERR, 'Импорт не выполнен: ' . (
-        $error instanceof PDOException ? 'ошибка подключения или запроса MySQL; проверьте параметры, права и схему БД.'
-            : $error->getMessage()
-    ) . PHP_EOL);
-    exit(1);
 }
