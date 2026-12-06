@@ -4,12 +4,12 @@
 <section class="summary"><div><span>Выполнено</span><b>8 часов 45 минут</b></div><div><span>Запланировано</span><b>41 час 15 минут</b></div><div><span>Всего по проекту</span><b>50 часов</b></div></section>
 <nav class="document-links" aria-label="Документы проекта"><span>План и акт работ</span><a href="titan-structure.php">Структура сайта</a><a href="research.php">Исследование</a><a href="technical-specification.php">Техническое задание</a></nav>
 <p>Выполненные и запланированные работы собраны в общие тематические группы. Галочка означает выполненную работу, прочерк — задачу из плана.</p>
-<section id="planned" class="group"><h2>План работ</h2><h3>1. Аналитика и структура сайта — 2 ч. 6 мин. выполнено · 9 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
+<section id="planned" class="group"><h2>План работ</h2><h3>1. Аналитика и структура сайта — 2 ч. 15 мин. выполнено · 9 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>4</td><td>Исследование конкурентов, позиционирование FerratPro и формулировка УТП</td><td>15 минут</td></tr>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>8</td><td>Подготовка проектной документации: акт, план, исследование и техническое задание</td><td>15 минут</td></tr>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>12</td><td>Разработка концептуальной схемы нового сайта: информационная архитектура, состав ключевых разделов, логика навигации и пользовательские сценарии</td><td>30 минут</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>13</td><td>Сбор и структурирование 446 позиций, подготовка CSV для согласования</td><td>44 минуты</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>17</td><td>Сверка сайта с ТЗ и рабочим планом, составление plan.md</td><td>22 минуты</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>13</td><td>Сбор и структурирование 446 позиций, подготовка CSV для согласования</td><td>45 минут</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>17</td><td>Сверка сайта с ТЗ и рабочим планом, составление plan.md</td><td>30 минут</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>1</td><td>Уточнение целей сайта и приоритетных действий посетителя</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>2</td><td>Определение розничной, оптовой аудитории и аудитории СТО</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>3</td><td>Детализация УТП FerratPro и правил его использования на сайте</td><td>1</td></tr>
@@ -20,20 +20,20 @@
 <tr><td class="status" aria-label="Не выполнено">—</td><td>8</td><td>Прототип каталога и карточки товара</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>9</td><td>Проектирование сценариев: подбор, заявка, заказ, опт</td><td>1</td></tr>
 </tbody></table></section>
-<section class="group"><h3>2. Подготовка каталога и контента — 37 мин. выполнено · 4,5 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
+<section class="group"><h3>2. Подготовка каталога и контента — 45 мин. выполнено · 4,5 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>5</td><td>Первичная выгрузка каталога Ozon: 8 товаров, цены, коды товаров и 33 изображения</td><td>15 минут</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>14</td><td>Разработка импортёра каталога для Google Таблиц (без создания таблицы)</td><td>22 минуты</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>14</td><td>Разработка импортёра каталога для Google Таблиц (без создания таблицы)</td><td>30 минут</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>10</td><td>Завершение подготовки данных товаров из Ozon для первичного наполнения</td><td>0,5</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>11</td><td>Подготовка наименований, описаний, характеристик и цен товаров</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>12</td><td>Формирование таблицы совместимости деталей с моделями LADA</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>13</td><td>Отбор и подготовка фотографий товаров</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>14</td><td>Подготовка материалов о производстве, установке и доставке</td><td>1</td></tr>
 </tbody></table></section>
-<section class="group"><h3>3. Дизайн и разработка сайта — 2 ч. 42 мин. выполнено · 10 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
+<section class="group"><h3>3. Дизайн и разработка сайта — 2 ч. 30 мин. выполнено · 10 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>3</td><td>Создание и публикация шаблона сайта для обсуждения, настройка автодеплоя и организационные вопросы</td><td>15 минут</td></tr>
 <tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>6</td><td>Сборка товарных карточек: локальные фото, галерея, цены и ссылки на Ozon</td><td>15 минут</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>15</td><td>Разработка предварительного каталога: карточки, поиск и фильтры</td><td>1 час 6 минут</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>16</td><td>Обновление структуры главной и связей применимости «товар — автомобиль»</td><td>1 час 6 минут</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>15</td><td>Разработка предварительного каталога: карточки, поиск и фильтры</td><td>1 час</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>16</td><td>Обновление структуры главной и связей применимости «товар — автомобиль»</td><td>1 час</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>15</td><td>Настройка дизайн-системы: цвета, шрифты, кнопки и отступы</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>16</td><td>Доработка шапки сайта, первого экрана и ключевых CTA-кнопок</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>17</td><td>Разработка блока быстрого подбора детали</td><td>1</td></tr>
@@ -45,10 +45,10 @@
 <tr><td class="status" aria-label="Не выполнено">—</td><td>23</td><td>Разработка контактов, карты и подвала сайта</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>24</td><td>Адаптация всех блоков под мобильные устройства</td><td>1</td></tr>
 </tbody></table></section>
-<section class="group"><h3>4. Корзина, заказы и интеграции — 1 ч. 50 мин. выполнено · 7 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>18</td><td>Схема MySQL и импорт 446 товаров и 323 связей применимости</td><td>44 минуты</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>19</td><td>Автоматические версионированные миграции при деплое</td><td>33 минуты</td></tr>
-<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>20</td><td>Переключение каталога на MySQL API и проверка</td><td>33 минуты</td></tr>
+<section class="group"><h3>4. Корзина, заказы и интеграции — 1 ч. 45 мин. выполнено · 7 ч. запланировано</h3><table class="work-table"><thead><tr><th>Выполнено</th><th>№</th><th>Работа</th><th>Часы</th></tr></thead><tbody>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>18</td><td>Схема MySQL и импорт 446 товаров и 323 связей применимости</td><td>45 минут</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>19</td><td>Автоматические версионированные миграции при деплое</td><td>30 минут</td></tr>
+<tr class="is-completed"><td class="status" aria-label="Выполнено">✓</td><td>20</td><td>Переключение каталога на MySQL API и проверка</td><td>30 минут</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>25</td><td>Подключение реального телефона, WhatsApp и Telegram</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>26</td><td>Подключение формы подбора и формы заявки</td><td>1</td></tr>
 <tr><td class="status" aria-label="Не выполнено">—</td><td>27</td><td>Настройка отправки заявок на почту, в CRM или мессенджер</td><td>1</td></tr>
