@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Раздел каталога — FerratPro</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/catalog-page.css" />
+    <link rel="stylesheet" href="assets/visual-system.css" />
+  </head>
+  <body data-category-page="true">
+    <header class="header">
+      <a class="logo" href="/">FERRAT<span>PRO</span></a>
+      <a class="header-catalog" href="/catalog.html">☰ Каталог</a>
+      <form class="header-search" action="/catalog.html" method="get" role="search">
+        <label class="sr-only" for="header-query">Поиск по каталогу</label>
+        <input id="header-query" name="q" type="search" placeholder="Поиск по каталогу" />
+        <button type="submit" aria-label="Искать">⌕</button>
+      </form>
+      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a></nav>
+      <a class="phone" href="/#contacts">Контакты →</a>
+      <details class="mobile-navigation"><summary>Меню</summary><div><a href="/">Главная</a><a href="/catalog.html">Каталог</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></div></details>
+    </header>
+    <main>
+      <section class="catalog-heading">
+        <p class="eyebrow"><a href="/catalog.html">Каталог</a> / Категория</p>
+        <h1 id="category-heading">Загружаем раздел…</h1>
+        <p id="category-description">Товары раздела предварительные; уточняйте ассортимент и совместимость перед заказом.</p>
+        <p class="review-notice">Иллюстрация на карточках — обобщённая схема, не фото конкретной детали. Товары и цены требуют подтверждения FerratPro.</p>
+      </section>
+      <section class="catalog-workspace" aria-label="Товары категории">
+        <form class="catalog-filters" id="catalog-filters" role="search">
+          <label>Поиск по названию и параметрам<input id="catalog-query" type="search" placeholder="Название или размер" autocomplete="off" /></label>
+          <label>Категория<select id="catalog-category"><option value="">Все категории</option></select></label>
+          <label>Автомобиль<select id="catalog-vehicle"><option value="">Все автомобили</option></select></label>
+          <button type="reset" class="reset-button">Сбросить фильтры</button>
+        </form>
+        <div class="catalog-results">
+          <p id="catalog-count" role="status" aria-live="polite">Загрузка каталога…</p>
+          <div class="review-grid" id="catalog-grid"></div>
+          <button class="button load-more" id="catalog-more" type="button" hidden>Показать ещё</button>
+        </div>
+      </section>
+    </main>
+    <footer>© FerratPro · Предварительный каталог · <a href="/catalog.html">Все разделы</a></footer>
+    <script src="assets/scroll-reveal.js" defer></script>
+    <script src="assets/catalog-page.js" defer></script>
+  </body>
+</html>

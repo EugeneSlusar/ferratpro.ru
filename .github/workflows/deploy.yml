@@ -18,6 +18,10 @@ jobs:
     name: Deploy production
     runs-on: ubuntu-latest
     steps:
+      - name: Check site before deployment
+        uses: actions/checkout@v4
+      - name: Validate pages and draft catalog
+        run: python3 scripts/check_site_structure.py
       - name: Validate deployment secrets
         shell: bash
         run: |

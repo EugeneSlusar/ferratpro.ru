@@ -42,6 +42,7 @@
       for (const [label, value] of product.specs) addSpec(label, value);
       const button = document.querySelector('#add-to-cart');
       button.disabled = !product.available;
+      document.querySelector('#product-quantity').disabled = !product.available;
       button.addEventListener('click', () => {
         const quantity = document.querySelector('#product-quantity');
         const amount = Number(quantity.value);

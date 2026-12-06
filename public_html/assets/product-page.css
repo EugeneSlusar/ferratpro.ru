@@ -15,6 +15,7 @@
 .product-price { font-size:clamp(25px,3vw,34px); font-weight:800; }
 .quantity-label { display:grid; gap:8px; max-width:140px; font-size:13px; font-weight:bold; }
 .quantity-label input { padding:11px; border:1px solid #aebdae; border-radius:9px; font:inherit; }
+.quantity-label input:disabled { background:#f1f3ef; color:#65756b; }
 .product-offer .button { width:100%; border:0; font:inherit; font-weight:bold; cursor:pointer; }
 .product-offer .button:disabled { background:#e1e7df; color:#5f6d63; cursor:not-allowed; transform:none; }
 .product-disclaimer { padding-top:14px; border-top:1px solid var(--line); color:#536058; font-size:13px; line-height:1.55; }

@@ -92,9 +92,24 @@
   }
 
   query.addEventListener('input', applyFilters);
-  category.addEventListener('change', applyFilters);
+  category.addEventListener('change', () => {
+    if (document.body.dataset.categoryPage) {
+      location.href = category.value ? 'category.html?category=' + encodeURIComponent(category.value) : 'catalog.html';
+      return;
+    }
+    applyFilters();
+  });
   vehicle.addEventListener('change', applyFilters);
-  form.addEventListener('reset', () => setTimeout(applyFilters, 0));
+  form.addEventListener('reset', event => {
+    if (document.body.dataset.categoryPage) {
+      event.preventDefault();
+      query.value = '';
+      vehicle.value = '';
+      applyFilters();
+      return;
+    }
+    setTimeout(applyFilters, 0);
+  });
   more.addEventListener('click', () => { visible += PAGE_SIZE; render(); });
 
   fetch('api/catalog.php')
@@ -109,6 +124,18 @@
         option(vehicle, code, modelName(code));
       }
       const params = new URLSearchParams(location.search);
+      if (document.body.dataset.categoryPage) {
+        const selected = params.get('category');
+        if (!selected || !products.some(product => product.category === selected)) {
+          document.querySelector('#category-heading').textContent = 'Раздел не найден';
+          document.querySelector('#category-description').textContent = 'Выберите категорию в общем каталоге.';
+          count.textContent = 'Позиции не найдены.';
+          form.hidden = true;
+          return;
+        }
+        document.querySelector('#category-heading').textContent = selected;
+        document.title = selected + ' — FerratPro';
+      }
       query.value = params.get('q') || '';
       if ([...category.options].some(option => option.value === params.get('category'))) {
         category.value = params.get('category');
@@ -119,4 +146,4 @@
       applyFilters();
     })
     .catch(() => { count.textContent = 'Каталог временно недоступен. Попробуйте позже.'; });
-})();
+  })();
