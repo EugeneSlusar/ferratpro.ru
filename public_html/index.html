@@ -6,15 +6,21 @@
     <meta name="description" content="FerratPro — производство и подбор деталей выхлопной системы для LADA в Тольятти." />
     <title>FerratPro — детали выхлопной системы для LADA</title>
     <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/home-structure.css" />
   </head>
   <body>
     <header class="header">
       <a class="logo" href="#">FERRAT<span>PRO</span></a>
+      <a class="header-catalog" href="catalog.html">☰ Каталог</a>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="sr-only" for="header-query">Поиск по каталогу</label>
+        <input id="header-query" name="q" type="search" placeholder="Деталь, автомобиль или размер" />
+        <button type="submit" aria-label="Искать">⌕</button>
+      </form>
       <nav aria-label="Основная навигация">
-        <a href="catalog.html">Каталог</a>
+        <a href="#selection">Подбор по авто</a>
         <a href="#production">Производство</a>
         <a href="#wholesale">Оптовикам</a>
-        <a href="#contacts">Контакты</a>
       </nav>
       <a class="phone" href="#contacts">Контакты →</a>
     </header>
@@ -26,7 +32,7 @@
           <h1>Глушители и детали выхлопной системы для <em>LADA</em></h1>
           <p class="lead">Подберём деталь по модели автомобиля, изготовим при необходимости и поможем с установкой.</p>
           <div class="actions">
-            <a class="button" href="#selection">Подобрать деталь</a>
+            <a class="button" href="#selection">Подобрать по авто</a>
             <a class="button secondary" href="catalog.html">Смотреть каталог</a>
           </div>
           <ul class="facts">
@@ -43,22 +49,26 @@
 
       <section id="selection" class="selection">
         <p class="eyebrow">БЫСТРЫЙ ПОДБОР</p>
-        <h2>Не уверены, какая деталь подойдёт?</h2>
-        <p>Оставьте данные автомобиля — уточним совместимость, наличие и цену.</p>
-        <form onsubmit="return submitSelection(event)">
-          <label>Модель LADA <input required name="model" placeholder="Например, Гранта" /></label>
-          <label>Год выпуска <input required name="year" inputmode="numeric" placeholder="Например, 2018" /></label>
-          <label>Нужная деталь <select name="part"><option>Глушитель</option><option>Резонатор</option><option>Гофра</option><option>Пламегаситель</option><option>Нужна консультация</option></select></label>
-          <label>Телефон или мессенджер <input required name="contact" placeholder="+7 (___) ___-__-__" /></label>
-          <button class="button" type="submit">Получить подбор</button>
+        <h2>Найдите детали для своего автомобиля</h2>
+        <p>Выберите модель — откроем позиции с указанной в исходных данных применимостью. Год и модификацию нужно дополнительно сверить.</p>
+        <form action="catalog.html" method="get" class="vehicle-lookup">
+          <label>Автомобиль <select name="vehicle" id="home-vehicle" required><option value="">Выберите модель</option></select></label>
+          <button class="button" type="submit">Показать детали →</button>
         </form>
-        <p class="form-note">Демо-форма: перед запуском подключите обработчик заявок и добавьте согласие на обработку данных.</p>
+        <p class="form-note">Совместимость носит предварительный характер. Перед покупкой уточните двигатель, кузов, год выпуска и крепления.</p>
       </section>
 
       <section id="catalog" class="section">
-        <p class="eyebrow">НОВЫЙ КАТАЛОГ</p><h2>Подбор деталей по автомобилю и категории</h2>
-        <p class="catalog-intro">Предварительная структура ассортимента: поиск, категории, применимость и параметры. Данные сверяются перед началом продаж.</p>
+        <p class="eyebrow">КАТЕГОРИИ</p><h2>Вся система — по разделам</h2>
+        <p class="catalog-intro">Глушители, гофры, соединения и крепёж. Откройте раздел и уточните совместимость в карточке.</p>
+        <div id="home-categories" class="home-categories"></div>
         <a class="button" href="catalog.html">Перейти в каталог →</a>
+      </section>
+
+      <section id="models" class="section model-section">
+        <p class="eyebrow">ПОДБОР ПО МОДЕЛИ</p><h2>Популярные автомобили LADA</h2>
+        <p class="catalog-intro">Переходы ведут к товарам с явной связью по применимости. Универсальные детали без привязки к автомобилю ищите по категории или размеру.</p>
+        <div id="home-models" class="home-models"></div>
       </section>
 
       <section id="marketplace" class="section">
@@ -66,6 +76,18 @@
         <p class="catalog-intro">Цены и ассортимент синхронизированы с витриной Ozon на момент выгрузки. Нажмите на фото, чтобы листать изображения товара.</p>
         <div id="product-grid" class="product-grid"></div>
         <p class="placeholder">Цены на маркетплейсе могут меняться. Актуальная цена и наличие — на Ozon.</p>
+      </section>
+
+      <section class="section support-section">
+        <div>
+          <p class="eyebrow">ПОЛЕЗНО ЗНАТЬ</p><h2>Что проверить перед выбором детали</h2>
+          <p>Даже в одной модели автомобиля могут различаться крепления, диаметр труб и конструкция выпуска. Сверяйте год выпуска, двигатель и размеры старой детали.</p>
+        </div>
+        <div>
+          <p class="eyebrow">ДОСТАВКА И КОНСУЛЬТАЦИЯ</p><h2>Уточним подходящий вариант</h2>
+          <p>Расскажите о модели и детали, которую нужно заменить. Условия изготовления, наличия и доставки согласуем перед заказом.</p>
+          <a class="button" href="#contacts">Контакты →</a>
+        </div>
       </section>
 
       <section id="production" class="dark-section">
@@ -94,8 +116,9 @@
         <div class="map">Здесь будет Яндекс.Карта<br /><small>Добавьте реальный адрес точки</small></div>
       </section>
     </main>
-    <footer>© FerratPro · Тестовая версия сайта</footer>
+    <footer>© FerratPro · Тестовая версия сайта · <a href="catalog.html">Каталог</a> · <a href="#contacts">Контакты</a></footer>
     <script src="assets/catalog.js"></script>
+    <script src="assets/home-catalog.js" defer></script>
     <script>
       const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
       const productGrid = document.querySelector('#product-grid');
@@ -128,11 +151,6 @@
         gallery.querySelector('.next').addEventListener('click', () => show(1));
       });
 
-      function submitSelection(event) {
-        event.preventDefault();
-        alert('Спасибо! В тестовой версии форма не отправляет данные. Подключите CRM, почту или мессенджер перед запуском.');
-        return false;
-      }
     </script>
   </body>
 </html>

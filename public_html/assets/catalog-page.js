@@ -86,6 +86,9 @@
     };
     addDetail('Описание', product.description);
     addDetail('Применимость', product.vehicles.length ? product.vehicles.map(modelName).join(', ') : 'Требует уточнения');
+    if (product.years?.length === 2) {
+      addDetail('Годы по исходным данным', product.years.join('–') + ' (проверить по модификации)');
+    }
     addDetail('Размеры', product.dimensions.length ? product.dimensions.join('; ') : 'Требуют уточнения');
     for (const [label, value] of product.specs) addDetail(label, value);
     details.replaceChildren(list);
@@ -110,6 +113,14 @@
       }
       for (const code of [...new Set(products.flatMap(product => product.vehicles))].sort((a,b) => modelName(a).localeCompare(modelName(b), 'ru'))) {
         option(vehicle, code, modelName(code));
+      }
+      const params = new URLSearchParams(location.search);
+      query.value = params.get('q') || '';
+      if ([...category.options].some(option => option.value === params.get('category'))) {
+        category.value = params.get('category');
+      }
+      if ([...vehicle.options].some(option => option.value === params.get('vehicle'))) {
+        vehicle.value = params.get('vehicle');
       }
       applyFilters();
     })

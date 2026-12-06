@@ -53,6 +53,14 @@ for index, row in enumerate(rows, 1):
     name = neutral_name(row["Наименование для согласования"])
     category = neutral_name(row["Категория"])
     vehicles = [clean(code) for code in row["Применимость (автомобили)"].split(";") if clean(code)]
+    years = row["Годы применимости"].split("–")
+    # The source provides one year range per product, not per vehicle; show it
+    # only when there is exactly one explicit vehicle and the range is specific.
+    year_range = (
+        years if len(vehicles) == 1 and len(years) == 2
+        and all(part.isdigit() for part in years) and years != ["1984", "2026"]
+        else []
+    )
     specs = technical_specs(row["Технические характеристики для проверки"])
     # Packaging dimensions are not product dimensions: only show dimensions in
     # the title or explicitly named product measurements.
@@ -77,6 +85,7 @@ for index, row in enumerate(rows, 1):
         "category": category,
         "description": description,
         "vehicles": vehicles,
+        "years": year_range,
         "dimensions": dimensions,
         "specs": specs,
     })

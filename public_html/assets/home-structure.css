@@ -1,0 +1,23 @@
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.header { gap:16px; }
+.header-catalog { display:inline-block; padding:10px 15px; border:1px solid #6c7870; white-space:nowrap; font-weight:bold; }
+.header-search { display:flex; flex:1; min-width:150px; max-width:370px; background:#fff; }
+.header-search input { width:100%; min-width:0; border:0; padding:11px; font:inherit; }
+.header-search button { border:0; padding:0 15px; font-size:25px; background:var(--acid); cursor:pointer; }
+.header nav { gap:15px; font-size:14px; white-space:nowrap; }
+.vehicle-lookup { grid-template-columns:minmax(180px,420px) auto !important; justify-content:start; }
+.home-categories { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin:30px 0; }
+.home-categories a,.home-models a { display:flex; flex-direction:column; justify-content:space-between; min-height:150px; padding:20px; color:var(--ink); background:#fff; border:1px solid #d5ded6; text-decoration:none; transition:transform .15s, border-color .15s; }
+.home-categories a:hover,.home-models a:hover { transform:translateY(-3px); border-color:#4b6a35; }
+.home-categories strong,.home-models strong { font-size:19px; line-height:1.2; }
+.home-categories small,.home-models small { font-size:12px; color:#5f6b61; }
+.model-section { background:#e2e8e2; }
+.home-models { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+.home-models a { min-height:125px; background:#f7f8f5; }
+.support-section { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.support-section > div { padding:32px; background:#fff; }
+.support-section p:not(.eyebrow) { max-width:520px; }
+.support-section .button { margin-top:12px; }
+@media (max-width:1050px) { .header-search { max-width:none; }.home-categories { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:850px) { .home-categories,.home-models { grid-template-columns:repeat(2,minmax(0,1fr)); }.header-search { flex:1; }.support-section { grid-template-columns:1fr; } }
+@media (max-width:520px) { .header { flex-wrap:wrap; }.header-search { order:4; flex-basis:100%; }.header-catalog { margin-left:auto; }.header .phone { display:none; }.home-categories,.home-models { grid-template-columns:1fr 1fr; }.home-categories a,.home-models a { min-height:130px; padding:14px; }.vehicle-lookup { grid-template-columns:1fr !important; } }
