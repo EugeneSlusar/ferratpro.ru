@@ -8,13 +8,19 @@
     <title>Каталог деталей — FerratPro</title>
     <link rel="stylesheet" href="assets/styles.css" />
     <link rel="stylesheet" href="assets/catalog-page.css" />
+    <link rel="stylesheet" href="assets/visual-system.css" />
   </head>
   <body>
     <header class="header">
       <a class="logo" href="/">FERRAT<span>PRO</span></a>
+      <a class="header-catalog" href="/catalog.html" aria-current="page">☰ Каталог</a>
+      <form class="header-search" action="/catalog.html" method="get" role="search">
+        <label class="sr-only" for="header-query">Поиск по каталогу</label>
+        <input id="header-query" name="q" type="search" placeholder="Деталь, автомобиль или размер" />
+        <button type="submit" aria-label="Искать">⌕</button>
+      </form>
       <nav aria-label="Основная навигация">
         <a href="/">Главная</a>
-        <a href="/catalog.html" aria-current="page">Каталог</a>
         <a href="/#production">Производство</a>
         <a href="/#contacts">Контакты</a>
       </nav>

@@ -29,12 +29,23 @@
     article.className = 'review-card';
     const visual = document.createElement('div');
     visual.className = 'review-visual';
-    visual.textContent = product.category;
+    visual.dataset.kind = /гофр/i.test(product.category) ? 'flex' :
+      /глушител|резонатор/i.test(product.category) ? 'muffler' :
+      /пламегасител|катализатор/i.test(product.category) ? 'core' : 'part';
+    const shape = document.createElement('span');
+    shape.className = 'review-shape';
+    shape.setAttribute('aria-hidden', 'true');
+    const placeholder = document.createElement('small');
+    placeholder.textContent = 'Схема категории · фото товара ожидается';
+    visual.append(shape, placeholder);
     const body = document.createElement('div');
     body.className = 'review-body';
     const categoryText = document.createElement('p');
     categoryText.className = 'article';
     categoryText.textContent = product.category;
+    const status = document.createElement('span');
+    status.className = 'review-status';
+    status.textContent = 'На согласовании';
     const title = document.createElement('h2');
     title.textContent = product.name;
     const fit = document.createElement('p');
@@ -47,7 +58,7 @@
     button.type = 'button';
     button.textContent = 'Характеристики →';
     button.addEventListener('click', () => showProduct(product));
-    body.append(categoryText, title, fit, dimensions, button);
+    body.append(categoryText, title, fit, dimensions, status, button);
     article.append(visual, body);
     return article;
   }
