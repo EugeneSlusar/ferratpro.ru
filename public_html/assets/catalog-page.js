@@ -103,7 +103,7 @@
   form.addEventListener('reset', () => setTimeout(applyFilters, 0));
   more.addEventListener('click', () => { visible += PAGE_SIZE; render(); });
 
-  fetch('assets/catalog-review.json')
+  fetch('api/catalog.php')
     .then(response => { if (!response.ok) throw new Error('Не удалось получить каталог'); return response.json(); })
     .then(data => {
       if (!Array.isArray(data)) throw new Error('Некорректные данные каталога');

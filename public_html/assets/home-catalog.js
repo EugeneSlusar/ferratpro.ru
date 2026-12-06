@@ -19,7 +19,7 @@
     item.append(heading, info);
     return item;
   };
-  fetch('assets/catalog-review.json')
+  fetch('api/catalog.php')
     .then(response => { if (!response.ok) throw new Error('Catalog unavailable'); return response.json(); })
     .then(products => {
       const byCategory = new Map();
