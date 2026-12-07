@@ -53,55 +53,50 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 
 .hero {
   position:relative;
-  min-height:620px;
-  grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);
-  gap:clamp(32px,5vw,86px);
-  background:
-    radial-gradient(circle at 75% 30%,#3b4c42 0,transparent 36%),
-    linear-gradient(125deg,#151b19 7%,#263630 100%);
+  min-height:690px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:24px;
+  background:#263c35;
+  isolation:isolate;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#0d201df5 0%,#142a25e8 28%,#173029a6 56%,#1730294d 100%);
+}
+.hero-copy { position:relative; z-index:3; max-width:680px; padding:25px 0 42px; }
+.hero-scene { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+.hero-city { position:absolute; inset:-3%; width:106%; height:106%; object-fit:cover; object-position:center 55%; filter:blur(3px) saturate(.88); }
+.hero-road { position:absolute; left:0; bottom:-1px; width:100%; height:38%; object-fit:cover; object-position:center bottom; opacity:.87; }
+.hero-car {
+  position:absolute;
+  z-index:2;
+  right:max(-6vw,-100px);
+  bottom:clamp(42px,5vw,100px);
+  width:min(66vw,1040px);
+  height:auto;
+  filter:drop-shadow(0 26px 26px #0a1616aa);
+  transition:right .3s ease,bottom .3s ease,width .3s ease;
+}
+.hero-disclaimer {
+  position:absolute;
+  z-index:3;
+  right:max(6vw,calc((100vw - 1320px)/2));
+  bottom:20px;
+  max-width:310px;
+  color:#e4e9dc;
+  font-size:11px;
+  text-align:right;
+  text-shadow:0 1px 5px #0c1a17;
 }
 .hero h1 { font-size:clamp(43px,5.8vw,82px); line-height:1.01; max-width:790px; }
 .hero .lead { max-width:570px; font-size:clamp(17px,2vw,21px); line-height:1.55; }
 .hero .facts { flex-wrap:wrap; gap:12px; margin-top:42px; }
 .hero .facts li { padding:8px 12px; border:1px solid #52645a; border-radius:30px; color:#e4ece4; }
 .hero .facts li::before { margin-right:4px; }
-.hero-art {
-  height:clamp(340px,35vw,470px);
-  border:1px solid #688070;
-  border-radius:24px;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 59px,#ffffff08 60px 61px),
-    radial-gradient(circle at 50% 44%,#62766c 0,#22312b 55%,#111b18 100%);
-  box-shadow:0 24px 70px #0005,inset 0 0 70px #0005;
-}
-.hero-art::before {
-  content:"";
-  position:absolute;
-  width:78%;
-  height:58%;
-  left:11%;
-  top:15%;
-  border:1px dashed #c9dfca78;
-  border-radius:50%;
-  transform:rotate(-18deg);
-}
-.hero-art .muffler {
-  width:50%;
-  max-width:300px;
-  height:32%;
-  top:32%;
-  left:24%;
-  transform:rotate(-20deg);
-  border:3px solid #c4cfca;
-  background:linear-gradient(115deg,#27332e,#849b91 29%,#d1dcd5 50%,#7d9289 70%,#2d4139);
-  box-shadow:0 30px 35px #06120d99,inset 0 0 20px #0007;
-}
-.hero-art .pipe { border-color:#758d80; }
-.hero-art-caption { position:absolute; left:24px; bottom:22px; right:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:8px; }
-.hero-art .hero-art-caption span { position:static; color:var(--acid); letter-spacing:.12em; }
-.hero-art-caption small { color:#d5e0d6; font-size:11px; }
-.hero-art .hero-image { position:relative; display:block; width:100%; height:100%; object-fit:contain; padding:24px; filter:drop-shadow(0 25px 24px #0008); }
-.hero-art::before { pointer-events:none; }
 
 .selection { position:relative; background:#fff; }
 .selection::before { position:absolute; inset:0 0 auto; height:5px; background:var(--acid); content:""; }
@@ -224,7 +219,8 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .mobile-navigation[open] > div { position:absolute; z-index:30; right:0; top:calc(100% + 10px); display:grid; min-width:190px; padding:9px; border:1px solid #728778; border-radius:10px; background:#1b2921; box-shadow:0 12px 28px #0007; }
   .mobile-navigation a { padding:9px 10px; white-space:nowrap; }
   .mobile-navigation a:hover { color:var(--acid); }
-  .hero { grid-template-columns:minmax(0,1fr) minmax(260px,.75fr); }
+  .hero { grid-template-columns:minmax(0,1fr) minmax(0,.65fr); }
+  .hero-car { right:-13vw; width:77vw; }
 }
 @media (max-width:850px) {
   .site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -232,8 +228,11 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .header { flex-wrap:wrap; }
   .header-search { order:4; flex-basis:100%; max-width:none; }
   .header .phone { margin-left:auto; }
-  .hero { grid-template-columns:1fr; }
-  .hero-art { height:310px; }
+  .hero { display:block; min-height:850px; padding-top:65px; padding-bottom:340px; }
+  .hero-copy { max-width:630px; padding:0; }
+  .hero::before { background:linear-gradient(180deg,#0d201deb 0%,#102722df 43%,#1730299e 72%,#17302975 100%); }
+  .hero-car { right:-7vw; bottom:30px; width:min(95vw,750px); }
+  .hero-road { height:32%; }
 }
 @media (max-width:520px) {
   .site-footer { grid-template-columns:1fr; }
@@ -244,10 +243,12 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .header .phone { display:none; }
   .header .mobile-navigation { order:3; margin-left:0; }
   .header .header-search { order:4; }
-  .hero { padding-top:64px; }
-  .hero-art { display:block; height:250px; }
-  .hero-art .muffler { left:27%; }
-  .hero-art-caption small { font-size:9px; }
+  .hero { min-height:790px; padding-top:52px; padding-bottom:230px; }
+  .hero h1 { font-size:clamp(39px,10vw,54px); }
+  .hero .lead { font-size:16px; }
+  .hero-car { right:-25vw; bottom:35px; width:130vw; }
+  .hero-disclaimer { right:6vw; bottom:10px; max-width:260px; font-size:10px; }
+  .hero .facts { display:none; }
   .hero .facts { margin-top:28px; }
   .home-categories a { min-height:155px; }
   .home-categories strong { max-width:95%; font-size:16px; }
@@ -256,4 +257,5 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
   .reveal-ready .scroll-reveal { opacity:1; transform:none; transition:none; }
+  .hero-car { transition:none; }
 }

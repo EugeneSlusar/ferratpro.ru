@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 440" aria-hidden="true">
+  <defs>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#637b70" stop-opacity=".05"/><stop offset=".52" stop-color="#526a5c" stop-opacity=".55"/><stop offset="1" stop-color="#152a24" stop-opacity=".94"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#fff5c3" stop-opacity=".43"/><stop offset="1" stop-color="#fff5c3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#road)" d="M0 110q380-60 870-15 630-58 1050-10v355H0z"/>
+  <path d="M0 217q875-20 1920-18" fill="none" stroke="#e3e1bd" stroke-width="2" opacity=".42"/>
+  <path d="M85 324h168m145 5h168m907 19h176m88-3h125" fill="none" stroke="#f6edca" stroke-width="7" stroke-linecap="round" opacity=".18"/>
+  <ellipse cx="1450" cy="115" rx="415" ry="110" fill="url(#light)"/>
+</svg>

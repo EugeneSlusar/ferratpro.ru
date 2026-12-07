@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Стилизованный солнечный городской пейзаж Москвы">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b5dcf4"/><stop offset=".48" stop-color="#ecf1e4"/><stop offset="1" stop-color="#a9baa9"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fffad1" stop-opacity=".85"/><stop offset="1" stop-color="#fff6ba" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#bdd6e0"/><stop offset=".5" stop-color="#758e98"/><stop offset="1" stop-color="#506c75"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#6f827b"/><stop offset="1" stop-color="#354943"/></linearGradient>
+    <pattern id="windows" width="21" height="25" patternUnits="userSpaceOnUse"><path d="M5 4v11m8-11v11" stroke="#eaf4e5" stroke-opacity=".38" stroke-width="2"/></pattern>
+    <filter id="haze"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <circle cx="1500" cy="155" r="340" fill="url(#sun)"/>
+  <path fill="#d2dfd2" opacity=".8" d="M0 620q330-80 670 8 300-95 600-10 340-80 650 12v230H0z" filter="url(#haze)"/>
+  <!-- Original stylised Moscow City skyline, not a photograph. -->
+  <g opacity=".84">
+    <path fill="#7b949b" d="M520 600V338l24-27 21 27v262zm69 0V249l18-26 20 26v351z"/>
+    <path fill="url(#glass)" d="M641 610V289l12-50 37-41 47 39 15 52v321z"/>
+    <path fill="url(#windows)" d="M641 610V289l12-50 37-41 47 39 15 52v321z"/>
+    <path fill="#678994" d="M790 618V184l15-71 16 71v434z"/>
+    <path fill="url(#glass)" d="M838 611V270q35-82 109-95 47 42 45 100v336z"/>
+    <path fill="url(#windows)" d="M838 611V270q35-82 109-95 47 42 45 100v336z"/>
+    <path fill="#809ca1" d="M1029 606V360q52-78 93-107l58 104v249z"/>
+    <path fill="url(#glass)" d="M1224 614V180q35-17 84-17l29 28v423z"/>
+    <path fill="url(#windows)" d="M1224 614V180q35-17 84-17l29 28v423z"/>
+    <path fill="#789198" d="M1383 614V301q40-55 67-62l43 63v312z"/>
+    <path fill="#6d8789" d="M1534 624V390q36-29 85-36l37 33v237z"/>
+  </g>
+  <path fill="#718a77" d="M0 640q220-64 435 3 430-38 830 5 390-66 655 6v138H0z" filter="url(#haze)"/>
+  <path fill="#566f63" d="M0 739q280-81 515-27 385-52 685 15 410-71 720-15v153H0z"/>
+  <path fill="url(#ground)" d="M0 843q472-83 930-55 595-39 990 35v257H0z"/>
+  <path d="M0 843q620-42 1920-20" stroke="#e6e8d4" stroke-width="9" opacity=".42"/>
+  <path d="M1250 960h260m180 12h230M50 978h290" stroke="#e7e5cd" stroke-width="5" opacity=".28"/>
+</svg>

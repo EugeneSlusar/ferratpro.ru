@@ -12,6 +12,9 @@ paths = (
     "/assets/visual/hero-exhaust.webp",
     "/assets/visual/promo-abstract.webp",
     "/assets/visual/category-exhaust.webp",
+    "/assets/visual/hero-moscow.svg",
+    "/assets/visual/hero-road.svg",
+    "/assets/visual/hero-sedan.svg",
 )
 
 for path in paths:
@@ -21,6 +24,8 @@ for path in paths:
             raise SystemExit(f"{path}: no content")
         if path.endswith(".webp") and (body[:4] != b"RIFF" or body[8:12] != b"WEBP"):
             raise SystemExit(f"{path}: invalid WebP")
+        if path.endswith(".svg") and b"<svg" not in body[:200]:
+            raise SystemExit(f"{path}: invalid SVG")
         print(f"{path}: HTTP {response.status}, {len(body)} bytes")
 
 with urlopen(base + "/api/catalog.php", timeout=20) as response:

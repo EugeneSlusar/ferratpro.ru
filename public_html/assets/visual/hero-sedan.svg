@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" aria-hidden="true">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#566a67"/><stop offset=".28" stop-color="#202e30"/><stop offset=".56" stop-color="#38464a"/><stop offset=".79" stop-color="#111e21"/><stop offset="1" stop-color="#070f12"/></linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#a8d0d5"/><stop offset=".6" stop-color="#53757c"/><stop offset="1" stop-color="#25393e"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#c5d2c7"/><stop offset=".45" stop-color="#667872"/><stop offset="1" stop-color="#19292a"/></linearGradient>
+    <radialGradient id="rim"><stop stop-color="#b6c4bd"/><stop offset=".34" stop-color="#42514f"/><stop offset=".6" stop-color="#bacbc0"/><stop offset=".65" stop-color="#162225"/><stop offset="1" stop-color="#10191a"/></radialGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+  <ellipse cx="790" cy="669" rx="700" ry="56" fill="#061412" opacity=".48" filter="url(#shadow)"/>
+  <!-- Conceptual Russian sports-sedan silhouette, not a photo or an exact car model. -->
+  <path d="M84 500q-34 7-35 42l25 74q23 40 77 40h1280q70-2 86-52l28-90q-9-33-58-42l-203-35-105-139q-31-45-83-54l-506-22q-99-6-160 54L280 431 119 466z" fill="url(#paint)" stroke="#b6c8b7" stroke-width="7"/>
+  <path d="M414 425l127-143q31-31 94-35l420 20q46 2 65 34l100 129z" fill="#1c2d30" stroke="#99b8ad" stroke-width="7"/>
+  <path d="M447 419l109-124q25-24 78-24l166 7-10 141z" fill="url(#glass)" stroke="#8daaa7" stroke-width="5"/>
+  <path d="M820 281l213 9q44 3 66 44l61 92-347-7z" fill="url(#glass)" stroke="#8daaa7" stroke-width="5"/>
+  <path d="M544 290l140 124M850 289l150 124" stroke="#c5e1d8" stroke-opacity=".36" stroke-width="7"/>
+  <path d="M814 269l-11 177" stroke="#111f20" stroke-width="17"/>
+  <path d="M295 445q420-28 930-9" fill="none" stroke="#e1eee0" stroke-opacity=".45" stroke-width="6"/>
+  <path d="M162 501q454-33 1324-10" fill="none" stroke="#b8d174" stroke-opacity=".5" stroke-width="8"/>
+  <path d="M119 583q541 34 1349 7" fill="none" stroke="#cbfb58" stroke-width="13" stroke-linecap="round"/>
+  <path d="M117 490l148-32-37 55-137 14z" fill="#e1f4ec" stroke="#a5d6bd" stroke-width="5"/>
+  <path d="M124 499l80-12" stroke="#d7ff70" stroke-width="8"/>
+  <path d="M1368 462l106 25-2 40-114-15z" fill="#cb4b44" stroke="#f79579" stroke-width="6"/>
+  <path d="M79 551l100-6-9 24-96-1m1281-32 160 12-10 29-165-8" fill="#080f11" stroke="#82968a" stroke-width="3"/>
+  <path d="M659 469h80m254-1h78" stroke="#d9e3da" stroke-linecap="round" stroke-width="8"/>
+  <path d="M342 427l44-23 31 16-36 35z" fill="url(#metal)" stroke="#d7e4d7" stroke-width="4"/>
+  <circle cx="365" cy="604" r="122" fill="#071013" stroke="#2b3837" stroke-width="12"/>
+  <circle cx="365" cy="604" r="84" fill="url(#rim)" stroke="#93ada3" stroke-width="5"/>
+  <circle cx="365" cy="604" r="29" fill="#344648" stroke="#a2b3a5" stroke-width="7"/>
+  <path d="M365 524v52m-77 28h52m25 28v53m25-81h55" stroke="#c2d3c4" stroke-width="9"/>
+  <circle cx="1219" cy="604" r="122" fill="#071013" stroke="#2b3837" stroke-width="12"/>
+  <circle cx="1219" cy="604" r="84" fill="url(#rim)" stroke="#93ada3" stroke-width="5"/>
+  <circle cx="1219" cy="604" r="29" fill="#344648" stroke="#a2b3a5" stroke-width="7"/>
+  <path d="M1219 524v52m-77 28h52m25 28v53m25-81h55" stroke="#c2d3c4" stroke-width="9"/>
+</svg>

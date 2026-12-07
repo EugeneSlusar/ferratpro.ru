@@ -41,7 +41,7 @@ def replace(file: Path, pattern: str, resolve):
 # their content hash, which is subsequently used in the HTML URLs.
 replace(
     ASSETS / "visual-system.css",
-    r'(?P<before>url\(")(?P<path>visual/[^"?]+\.webp)(?:\?v=[^"]+)?(?P<after>"\))',
+    r'(?P<before>url\(")(?P<path>visual/[^"?]+\.(?:webp|svg))(?:\?v=[^"]+)?(?P<after>"\))',
     lambda path: ASSETS / path,
 )
 replace(
@@ -52,7 +52,7 @@ replace(
 for page in sorted(PUBLIC.glob("*.html")):
     replace(
         page,
-        r'(?P<before>(?:src|href)=")(?P<path>/?assets/[^"?]+\.(?:css|js|webp|jpg|png))(?:\?v=[^"]+)?(?P<after>")',
+        r'(?P<before>(?:src|href)=")(?P<path>/?assets/[^"?]+\.(?:css|js|webp|jpg|png|svg))(?:\?v=[^"]+)?(?P<after>")',
         lambda path: PUBLIC / path.lstrip("/"),
     )
 
