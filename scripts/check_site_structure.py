@@ -53,6 +53,15 @@ for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp
         if (width, height) != (1774, 887):
             raise SystemExit(f"{image}: unexpected image dimensions")
 
+for image in ("model-granta-20261207.webp", "model-vesta-20261207.webp", "model-priora-20261207.webp", "model-kalina-20261207.webp", "model-niva-legend-20261207.webp", "model-largus-20261207.webp", "model-xray-20261207.webp", "model-chevrolet-niva-20261207.webp"):
+    data = (ROOT / "assets/visual" / image).read_bytes()
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP" or data[12:16] != b"VP8X" or not data[20] & 0x10:
+        raise SystemExit(f"{image}: invalid transparent WebP")
+    width = int.from_bytes(data[24:27], "little") + 1
+    height = int.from_bytes(data[27:30], "little") + 1
+    if (width, height) != (480, 240):
+        raise SystemExit(f"{image}: unexpected image dimensions")
+
 drafts = json.loads((ROOT / "assets/catalog-review.json").read_text(encoding="utf-8"))
 seed = json.loads((ROOT.parent / "data/catalog-seed.json").read_text(encoding="utf-8"))
 if len(drafts) != 446 or len(seed) != 446 or sum(len(item["vehicles"]) for item in drafts) != 323:

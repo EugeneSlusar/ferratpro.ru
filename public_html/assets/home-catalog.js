@@ -8,8 +8,18 @@
     'niva-chevrolet':'Chevrolet Niva',
   };
   const featured = ['granta','vesta','priora','kalina','niva-21214','largus','xray','niva-chevrolet'];
+  const modelVisuals = {
+    granta:'assets/visual/model-granta-20261207.webp?v=e2bc212235f2',
+    vesta:'assets/visual/model-vesta-20261207.webp?v=a40117a4ed9f',
+    priora:'assets/visual/model-priora-20261207.webp?v=8b82d122155d',
+    kalina:'assets/visual/model-kalina-20261207.webp?v=cb9e10fddc53',
+    'niva-21214':'assets/visual/model-niva-legend-20261207.webp?v=a9701c9b2a18',
+    largus:'assets/visual/model-largus-20261207.webp?v=28652b375989',
+    xray:'assets/visual/model-xray-20261207.webp?v=04246754f58c',
+    'niva-chevrolet':'assets/visual/model-chevrolet-niva-20261207.webp?v=bf7c38fc93be',
+  };
   const label = code => names[code] || code.replace(/^vaz-/, 'ВАЗ-').replace(/^niva-/, 'Нива ');
-  const tile = (title, subtitle, link) => {
+  const tile = (title, subtitle, link, visual) => {
     const item = document.createElement('a');
     item.href = link;
     const heading = document.createElement('strong');
@@ -17,6 +27,17 @@
     const info = document.createElement('small');
     info.textContent = subtitle;
     item.append(heading, info);
+    if (visual) {
+      const image = document.createElement('img');
+      image.className = 'model-art';
+      image.src = visual;
+      image.alt = '';
+      image.width = 480;
+      image.height = 240;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      item.append(image);
+    }
     return item;
   };
   fetch('api/catalog.php')
@@ -33,7 +54,7 @@
         .slice(0, 8)
         .map(([name, count]) => tile(name, `${count} предварительных позиций →`, 'category.html?category=' + encodeURIComponent(name))));
       models.replaceChildren(...featured.filter(code => byVehicle.has(code))
-        .map(code => tile(label(code), `${byVehicle.get(code)} позиций с указанной применимостью →`, 'catalog.html?vehicle=' + encodeURIComponent(code))));
+        .map(code => tile(label(code), `${byVehicle.get(code)} позиций с указанной применимостью →`, 'catalog.html?vehicle=' + encodeURIComponent(code), modelVisuals[code])));
       window.FerratReveal?.observe(categories, 'a');
       window.FerratReveal?.observe(models, 'a');
       for (const code of [...byVehicle.keys()].sort((a,b) => label(a).localeCompare(label(b), 'ru'))) {
