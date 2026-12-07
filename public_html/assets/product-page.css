@@ -5,9 +5,10 @@
 .product-page h1 { max-width:1100px; margin:10px 0 32px; font-size:clamp(30px,4vw,54px); letter-spacing:-.03em; overflow-wrap:anywhere; }
 .product-message { padding:24px; background:#fff; border-radius:12px; }
 .product-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr); gap:28px; align-items:start; }
-.product-media { display:grid; place-items:center; min-height:480px; padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(140deg,#e7ede5,#d6e2d5); }
-.product-media img { display:block; max-width:100%; width:auto; height:380px; object-fit:contain; filter:drop-shadow(0 18px 22px #273d2c44); }
-.product-media p { margin:0; color:#405448; font-size:13px; text-align:center; }
+.product-media { position:relative; display:grid; place-items:center; min-height:480px; padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(140deg,#e7ede5,#d6e2d5); }
+.product-media img { display:block; max-width:100%; width:auto; height:380px; object-fit:contain; opacity:.28; }
+.product-media-placeholder { position:absolute; inset:0; display:grid; place-items:center; padding:20px; color:#253b2d; font-size:clamp(16px,2vw,24px); font-weight:800; letter-spacing:.04em; text-align:center; text-transform:uppercase; text-shadow:0 1px 5px #f3f8f3,0 0 14px #f3f8f3; pointer-events:none; }
+.product-media p { position:relative; margin:0; color:#405448; font-size:13px; text-align:center; }
 .product-offer { display:grid; gap:13px; padding:30px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; box-shadow:var(--shadow); }
 .product-offer p { margin:0; }
 .product-offer .review-status { margin:0; }

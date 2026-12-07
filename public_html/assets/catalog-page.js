@@ -36,7 +36,7 @@
     shape.alt = '';
     shape.loading = 'lazy';
     const placeholder = document.createElement('small');
-    placeholder.textContent = 'Схема категории · фото товара ожидается';
+    placeholder.textContent = 'Фото товара ожидается';
     visual.append(shape, placeholder);
     const body = document.createElement('div');
     body.className = 'review-body';
