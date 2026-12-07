@@ -17,6 +17,9 @@ paths = (
     "/assets/visual/hero-sedan.svg",
     "/assets/visual/hero-vesta-motion.webp",
     "/assets/visual/hero-moscow-background.webp",
+    "/assets/visual/hero-tolyatti.webp",
+    "/assets/visual/hero-vladikavkaz.webp",
+    "/assets/hero-slideshow.js",
 )
 
 for path in paths:

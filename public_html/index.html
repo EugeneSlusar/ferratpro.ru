@@ -7,7 +7,7 @@
     <title>FerratPro — детали выхлопной системы для LADA</title>
     <link rel="stylesheet" href="assets/styles.css?v=873ac9b9ac2b" />
     <link rel="stylesheet" href="assets/home-structure.css?v=959e5443b072" />
-    <link rel="stylesheet" href="assets/visual-system.css?v=20a040240543" />
+    <link rel="stylesheet" href="assets/visual-system.css?v=2a5d3cc46611" />
   </head>
   <body>
     <header class="header">
@@ -30,8 +30,10 @@
 
     <main>
       <section class="hero">
-        <div class="hero-scene" aria-hidden="true">
-          <img class="hero-city" src="assets/visual/hero-moscow-background.webp?v=89cf2e45ace8" alt="" width="1672" height="941" />
+        <div class="hero-scene" id="hero-scene" aria-hidden="true">
+          <img class="hero-city is-active" src="assets/visual/hero-moscow-background.webp?v=89cf2e45ace8" alt="" width="1672" height="941" data-city="Москва" />
+          <img class="hero-city" src="assets/visual/hero-tolyatti.webp?v=330cbd0cb4c2" alt="" width="1672" height="941" data-city="Тольятти" />
+          <img class="hero-city" src="assets/visual/hero-vladikavkaz.webp?v=d5b801a67d01" alt="" width="1672" height="941" data-city="Владикавказ" />
         </div>
         <div class="hero-vehicle" aria-hidden="true">
           <img class="hero-car" src="assets/visual/hero-vesta-motion.webp?v=8edd4579fa6a" alt="" width="1774" height="887" />
@@ -45,6 +47,10 @@
             <a class="button secondary" href="catalog.html">Смотреть каталог</a>
           </div>
         </div>
+        <nav class="hero-navigation" aria-label="Городские фоны">
+          <button class="hero-slide-control previous" type="button" aria-controls="hero-scene" aria-label="Предыдущий фон">‹</button>
+          <button class="hero-slide-control next" type="button" aria-controls="hero-scene" aria-label="Следующий фон">›</button>
+        </nav>
       </section>
 
       <section id="selection" class="selection">
@@ -123,6 +129,7 @@
     <script src="assets/catalog.js?v=e6e9dac04ff7"></script>
     <script src="assets/scroll-reveal.js?v=b84036007d77" defer></script>
     <script src="assets/home-catalog.js?v=32a889b6ad83" defer></script>
+    <script src="assets/hero-slideshow.js?v=eddc22071dc2" defer></script>
     <script>
       const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
       const productGrid = document.querySelector('#product-grid');

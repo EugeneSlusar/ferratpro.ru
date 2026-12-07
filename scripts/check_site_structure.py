@@ -40,7 +40,7 @@ for page in sorted(ROOT.glob("*.html")):
                 raise SystemExit(f"{page.name}: missing #{parts.fragment}")
     print(f"{page.name}: {len(html.refs)} links/assets OK")
 
-for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp", "hero-vesta-motion.webp", "hero-moscow-background.webp"):
+for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp", "hero-vesta-motion.webp", "hero-moscow-background.webp", "hero-tolyatti.webp", "hero-vladikavkaz.webp"):
     file = ROOT / "assets/visual" / image
     data = file.read_bytes()
     if data[:4] != b"RIFF" or data[8:12] != b"WEBP":

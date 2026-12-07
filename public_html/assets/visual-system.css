@@ -71,7 +71,28 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 }
 .hero-copy { position:relative; z-index:3; max-width:700px; }
 .hero-scene { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
-.hero-city { position:absolute; inset:-1%; width:102%; height:102%; object-fit:cover; object-position:center 62%; filter:blur(1.5px) saturate(.92); }
+.hero-city { position:absolute; inset:-1%; width:102%; height:102%; object-fit:cover; object-position:center 62%; filter:blur(1.5px) saturate(.92); opacity:0; transition:opacity .8s ease; }
+.hero-city.is-active { opacity:1; }
+.hero-navigation { display:none; position:absolute; z-index:4; inset:0; pointer-events:none; }
+.hero.has-slideshow .hero-navigation { display:block; }
+.hero-slide-control {
+  position:absolute;
+  top:50%;
+  width:clamp(38px,2.4vw,48px);
+  aspect-ratio:1;
+  padding:0;
+  transform:translateY(-50%);
+  border:1px solid #ffffff99;
+  border-radius:50%;
+  background:#10231fc9;
+  color:#fff;
+  font:normal 30px/1 Arial,Helvetica,sans-serif;
+  cursor:pointer;
+  pointer-events:auto;
+}
+.hero-slide-control:hover { background:#dcfc61; color:#141a19; }
+.hero-slide-control.previous { left:clamp(8px,1.3vw,26px); }
+.hero-slide-control.next { right:clamp(8px,1.3vw,26px); }
 .hero-vehicle {
   position:absolute;
   z-index:2;
@@ -226,6 +247,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero-vehicle { right:3vw; bottom:60px; width:min(42vw,420px); }
 }
 @media (max-width:850px) {
+  .hero-slide-control { top:auto; bottom:12px; transform:none; }
   .site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .site-footer > div { grid-column:1/-1; }
   .header { flex-wrap:wrap; }
@@ -257,4 +279,5 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
   .reveal-ready .scroll-reveal { opacity:1; transform:none; transition:none; }
+  .hero-city { transition:none; }
 }
