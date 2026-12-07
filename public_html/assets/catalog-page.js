@@ -50,7 +50,7 @@
     title.textContent = product.name;
     const fit = document.createElement('p');
     fit.textContent = product.vehicles.length
-      ? 'Предварительная применимость: ' + product.vehicles.map(modelName).join(', ')
+      ? 'Применимость: ' + product.vehicles.map(modelName).join(', ')
       : 'Применимость уточняется';
     const dimensions = document.createElement('p');
     dimensions.textContent = product.dimensions.length ? product.dimensions.join(' · ') : 'Размеры уточняются';

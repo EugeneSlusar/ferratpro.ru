@@ -52,7 +52,7 @@
       categories.replaceChildren(...[...byCategory.entries()]
         .sort((a,b) => b[1] - a[1])
         .slice(0, 8)
-        .map(([name, count]) => tile(name, `${count} предварительных позиций →`, 'category.html?category=' + encodeURIComponent(name))));
+        .map(([name, count]) => tile(name, `${count} позиций →`, 'category.html?category=' + encodeURIComponent(name))));
       models.replaceChildren(...featured.filter(code => byVehicle.has(code))
         .map(code => tile(label(code), `${byVehicle.get(code)} позиций с указанной применимостью →`, 'catalog.html?vehicle=' + encodeURIComponent(code), modelVisuals[code])));
       window.FerratReveal?.observe(categories, 'a');
