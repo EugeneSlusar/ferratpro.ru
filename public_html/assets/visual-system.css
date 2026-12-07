@@ -75,9 +75,9 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 .hero-vehicle {
   position:absolute;
   z-index:2;
-  right:clamp(24px,8vw,180px);
-  bottom:75px;
-  width:min(42vw,420px);
+  right:max(4vw,calc((100vw - 1100px)/2));
+  bottom:25px;
+  width:clamp(420px,31.25vw,600px);
 }
 .hero-vehicle::before {
   content:"";
