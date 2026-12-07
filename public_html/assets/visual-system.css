@@ -71,13 +71,13 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 }
 .hero-copy { position:relative; z-index:3; max-width:700px; }
 .hero-scene { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
-.hero-city { position:absolute; inset:-1%; width:102%; height:102%; object-fit:cover; object-position:center 55%; filter:blur(1.5px) saturate(.92); }
+.hero-city { position:absolute; inset:-1%; width:102%; height:102%; object-fit:cover; object-position:center 62%; filter:blur(1.5px) saturate(.92); }
 .hero-vehicle {
   position:absolute;
   z-index:2;
-  right:clamp(20px,4vw,110px);
-  bottom:35px;
-  width:min(48vw,820px);
+  right:clamp(24px,8vw,180px);
+  bottom:75px;
+  width:min(38vw,600px);
   transition:right .3s ease,bottom .3s ease,width .3s ease;
 }
 .hero-vehicle::before {
@@ -224,7 +224,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .mobile-navigation a { padding:9px 10px; white-space:nowrap; }
   .mobile-navigation a:hover { color:var(--acid); }
   .hero { grid-template-columns:minmax(0,1fr) minmax(0,.65fr); }
-  .hero-vehicle { right:2vw; width:49vw; }
+  .hero-vehicle { right:3vw; bottom:60px; width:42vw; }
 }
 @media (max-width:850px) {
   .site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -235,7 +235,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero { display:block; min-height:760px; padding-top:65px; padding-bottom:300px; }
   .hero-copy { max-width:630px; padding:0; }
   .hero::before { background:linear-gradient(180deg,#0d201fd9 0%,#102722d0 43%,#1730298c 72%,#17302955 100%); }
-  .hero-vehicle { right:0; bottom:28px; width:min(76vw,610px); }
+  .hero-vehicle { right:1vw; bottom:40px; width:min(64vw,510px); }
 }
 @media (max-width:520px) {
   .site-footer { grid-template-columns:1fr; }
@@ -250,7 +250,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero-city { object-position:68% center; }
   .hero h1 { font-size:clamp(39px,10vw,54px); }
   .hero .lead { font-size:16px; }
-  .hero-vehicle { right:-5vw; bottom:16px; width:105vw; }
+  .hero-vehicle { right:-2vw; bottom:32px; width:96vw; }
   .home-categories a { min-height:155px; }
   .home-categories strong { max-width:95%; font-size:16px; }
   .catalog-workspace { gap:20px; }
