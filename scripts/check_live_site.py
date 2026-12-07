@@ -22,6 +22,7 @@ paths = (
     "/assets/visual/hero-tolyatti.webp",
     "/assets/visual/hero-vladikavkaz.webp",
     "/assets/hero-slideshow.js",
+    "/assets/hero-xray.js",
 )
 
 for path in paths:

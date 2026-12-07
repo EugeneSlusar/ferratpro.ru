@@ -121,10 +121,15 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   height:100%;
   filter:drop-shadow(0 5px 5px #101c1d66);
 }
-.hero-car-xray { opacity:0; pointer-events:none; }
+.hero-car-xray {
+  opacity:0;
+  pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle var(--xray-radius,140px) at var(--xray-x,50%) var(--xray-y,50%),#000 0%,#000 28%,transparent 100%);
+  mask-image:radial-gradient(circle var(--xray-radius,140px) at var(--xray-x,50%) var(--xray-y,50%),#000 0%,#000 28%,transparent 100%);
+}
 @media (hover:hover) and (pointer:fine) {
   .hero-car-xray { transition:opacity .25s ease; }
-  .hero-vehicle:hover .hero-car-xray { opacity:1; }
+  .hero-vehicle.is-scanning .hero-car-xray { opacity:1; }
 }
 @media (hover:none), (pointer:coarse) {
   .hero-car-xray { display:none; }
