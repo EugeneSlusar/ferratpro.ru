@@ -21,7 +21,9 @@ jobs:
       - name: Check site before deployment
         uses: actions/checkout@v5
       - name: Validate pages and draft catalog
-        run: python3 scripts/check_site_structure.py
+        run: |
+          python3 scripts/check_site_structure.py
+          python3 scripts/version_assets.py --check
       - name: Validate deployment secrets
         shell: bash
         run: |

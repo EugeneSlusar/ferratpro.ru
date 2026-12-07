@@ -32,7 +32,7 @@
       /пламегасител|катализатор/i.test(product.category) ? 'core' : 'part';
     const shape = document.createElement('img');
     shape.className = 'category-image';
-    shape.src = 'assets/visual/category-exhaust.webp';
+    shape.src = 'assets/visual/category-exhaust.webp?v=e9c2e8381847';
     shape.alt = '';
     shape.loading = 'lazy';
     const placeholder = document.createElement('small');

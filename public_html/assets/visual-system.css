@@ -144,7 +144,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 .product-body h3 { line-height:1.32; }
 .ozon-link { color:#334c37; }
 .support-section > div { border:1px solid var(--line); border-radius:var(--radius); }
-.dark-section { background:linear-gradient(#26332ed9,#26332ef0),url("visual/promo-abstract.webp") center / cover no-repeat,#26332e; }
+.dark-section { background:linear-gradient(#26332ed9,#26332ef0),url("visual/promo-abstract.webp?v=d1825b8794ac") center / cover no-repeat,#26332e; }
 .steps > div { border-top:1px solid #839789; padding-top:16px; }
 .contacts .map { border-radius:var(--radius); border:1px dashed #a4b4a8; background:#edf2eb; }
 
