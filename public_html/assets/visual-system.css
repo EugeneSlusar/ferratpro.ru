@@ -69,13 +69,12 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
 }
 .hero-copy { position:relative; z-index:3; max-width:680px; padding:25px 0 42px; }
 .hero-scene { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
-.hero-city { position:absolute; inset:-3%; width:106%; height:106%; object-fit:cover; object-position:center 55%; filter:blur(3px) saturate(.88); }
-.hero-road { position:absolute; left:0; bottom:-1px; width:100%; height:38%; object-fit:cover; object-position:center bottom; opacity:.87; }
+.hero-city { position:absolute; inset:-1%; width:102%; height:102%; object-fit:cover; object-position:center 55%; filter:blur(1.5px) saturate(.92); }
 .hero-car {
   position:absolute;
   z-index:2;
   right:max(-6vw,-100px);
-  bottom:clamp(42px,5vw,100px);
+  bottom:clamp(0px,1vw,20px);
   width:min(66vw,1040px);
   height:auto;
   filter:drop-shadow(0 26px 26px #0a1616aa);
@@ -220,7 +219,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .mobile-navigation a { padding:9px 10px; white-space:nowrap; }
   .mobile-navigation a:hover { color:var(--acid); }
   .hero { grid-template-columns:minmax(0,1fr) minmax(0,.65fr); }
-  .hero-car { right:-13vw; width:77vw; }
+  .hero-car { right:-6vw; width:65vw; }
 }
 @media (max-width:850px) {
   .site-footer { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -231,8 +230,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero { display:block; min-height:850px; padding-top:65px; padding-bottom:340px; }
   .hero-copy { max-width:630px; padding:0; }
   .hero::before { background:linear-gradient(180deg,#0d201deb 0%,#102722df 43%,#1730299e 72%,#17302975 100%); }
-  .hero-car { right:-7vw; bottom:30px; width:min(95vw,750px); }
-  .hero-road { height:32%; }
+  .hero-car { right:-7vw; bottom:20px; width:min(95vw,750px); }
 }
 @media (max-width:520px) {
   .site-footer { grid-template-columns:1fr; }
@@ -246,7 +244,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   .hero { min-height:790px; padding-top:52px; padding-bottom:230px; }
   .hero h1 { font-size:clamp(39px,10vw,54px); }
   .hero .lead { font-size:16px; }
-  .hero-car { right:-25vw; bottom:35px; width:130vw; }
+  .hero-car { right:-25vw; bottom:15px; width:130vw; }
   .hero-disclaimer { right:6vw; bottom:10px; max-width:260px; font-size:10px; }
   .hero .facts { display:none; }
   .hero .facts { margin-top:28px; }

@@ -40,11 +40,13 @@ for page in sorted(ROOT.glob("*.html")):
                 raise SystemExit(f"{page.name}: missing #{parts.fragment}")
     print(f"{page.name}: {len(html.refs)} links/assets OK")
 
-for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp"):
+for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp", "hero-vesta-motion.webp", "hero-moscow-background.webp"):
     file = ROOT / "assets/visual" / image
     data = file.read_bytes()
     if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         raise SystemExit(f"{image}: invalid WebP")
+    if image == "hero-vesta-motion.webp" and (data[12:16] != b"VP8X" or not data[20] & 0x10):
+        raise SystemExit("Vesta image has no transparent alpha channel")
 
 drafts = json.loads((ROOT / "assets/catalog-review.json").read_text(encoding="utf-8"))
 seed = json.loads((ROOT.parent / "data/catalog-seed.json").read_text(encoding="utf-8"))
