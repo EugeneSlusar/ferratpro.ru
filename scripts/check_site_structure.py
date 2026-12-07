@@ -40,13 +40,18 @@ for page in sorted(ROOT.glob("*.html")):
                 raise SystemExit(f"{page.name}: missing #{parts.fragment}")
     print(f"{page.name}: {len(html.refs)} links/assets OK")
 
-for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp", "hero-vesta-motion.webp", "hero-moscow-background.webp", "hero-tolyatti.webp", "hero-vladikavkaz.webp"):
+for image in ("hero-exhaust.webp", "promo-abstract.webp", "category-exhaust.webp", "hero-vesta-motion.webp", "hero-vesta-motion-8edd4579fa6a.webp", "hero-vesta-exhaust-xray-37884cfab6ae.webp", "hero-moscow-background.webp", "hero-tolyatti.webp", "hero-vladikavkaz.webp"):
     file = ROOT / "assets/visual" / image
     data = file.read_bytes()
     if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         raise SystemExit(f"{image}: invalid WebP")
-    if image == "hero-vesta-motion.webp" and (data[12:16] != b"VP8X" or not data[20] & 0x10):
-        raise SystemExit("Vesta image has no transparent alpha channel")
+    if image.startswith("hero-vesta-") and (data[12:16] != b"VP8X" or not data[20] & 0x10):
+        raise SystemExit(f"{image}: no transparent alpha channel")
+    if image in ("hero-vesta-motion-8edd4579fa6a.webp", "hero-vesta-exhaust-xray-37884cfab6ae.webp"):
+        width = int.from_bytes(data[24:27], "little") + 1
+        height = int.from_bytes(data[27:30], "little") + 1
+        if (width, height) != (1774, 887):
+            raise SystemExit(f"{image}: unexpected image dimensions")
 
 drafts = json.loads((ROOT / "assets/catalog-review.json").read_text(encoding="utf-8"))
 seed = json.loads((ROOT.parent / "data/catalog-seed.json").read_text(encoding="utf-8"))

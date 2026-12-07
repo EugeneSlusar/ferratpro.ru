@@ -99,6 +99,7 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   right:max(4vw,calc((100vw - 1100px)/2));
   bottom:25px;
   width:clamp(420px,31.25vw,600px);
+  aspect-ratio:1774 / 887;
 }
 .hero-vehicle::before {
   content:"";
@@ -113,11 +114,20 @@ a,button,input,select { -webkit-tap-highlight-color:transparent; }
   transform:rotate(-3deg);
 }
 .hero-car {
-  position:relative;
+  position:absolute;
+  inset:0;
   display:block;
   width:100%;
-  height:auto;
+  height:100%;
   filter:drop-shadow(0 5px 5px #101c1d66);
+}
+.hero-car-xray { opacity:0; pointer-events:none; }
+@media (hover:hover) and (pointer:fine) {
+  .hero-car-xray { transition:opacity .25s ease; }
+  .hero-vehicle:hover .hero-car-xray { opacity:1; }
+}
+@media (hover:none), (pointer:coarse) {
+  .hero-car-xray { display:none; }
 }
 .hero h1 { font-size:clamp(40px,3.65vw,64px); line-height:1.06; max-width:700px; }
 .hero .lead { max-width:570px; margin:22px 0; font-size:clamp(16px,1.3vw,19px); line-height:1.55; }

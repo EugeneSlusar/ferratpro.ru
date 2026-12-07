@@ -16,6 +16,8 @@ paths = (
     "/assets/visual/hero-road.svg",
     "/assets/visual/hero-sedan.svg",
     "/assets/visual/hero-vesta-motion.webp",
+    "/assets/visual/hero-vesta-motion-8edd4579fa6a.webp",
+    "/assets/visual/hero-vesta-exhaust-xray-37884cfab6ae.webp",
     "/assets/visual/hero-moscow-background.webp",
     "/assets/visual/hero-tolyatti.webp",
     "/assets/visual/hero-vladikavkaz.webp",
