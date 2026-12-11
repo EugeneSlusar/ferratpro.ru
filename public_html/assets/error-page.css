@@ -1,0 +1,16 @@
+.error-page { max-width:1000px; min-height:62vh; margin:auto; padding:clamp(40px,7vw,90px) 5vw; }
+.error-card { position:relative; overflow:hidden; padding:clamp(30px,5vw,60px); border:1px solid var(--line); border-radius:var(--radius); background:#fff; box-shadow:var(--shadow); }
+.error-code { position:absolute; right:clamp(20px,5vw,50px); top:clamp(10px,3vw,30px); color:#e2ebdf; font-size:clamp(90px,16vw,190px); font-weight:900; letter-spacing:-.08em; line-height:.8; pointer-events:none; }
+.error-card h1 { position:relative; max-width:620px; font-size:clamp(34px,5vw,62px); letter-spacing:-.04em; }
+.error-card > p:not(.eyebrow):not(.error-code):not(.error-links) { position:relative; max-width:620px; margin:18px 0 28px; color:var(--muted); line-height:1.6; }
+.error-search { position:relative; display:flex; max-width:560px; gap:10px; margin-bottom:22px; }
+.error-search input { flex:1; min-width:0; padding:14px 15px; border:1px solid #b8c2ba; border-radius:10px; font:inherit; }
+.error-actions { position:relative; display:flex; flex-wrap:wrap; gap:12px; }
+.error-actions .button.secondary { border:1px solid #b8c2ba; background:#fff; color:var(--ink); }
+.error-actions .button.secondary:hover { border-color:#526057; background:#f4f7f2; }
+.error-links { position:relative; margin:26px 0 0; padding-top:18px; border-top:1px solid var(--line); color:#617168; font-size:13px; }
+.error-links a { color:#304c37; font-weight:bold; }
+@media (max-width:560px) {
+  .error-search { flex-direction:column; }
+  .error-search .button { width:100%; }
+}

@@ -5,21 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Корзина — FerratPro</title>
-    <link rel="stylesheet" href="assets/styles.css?v=873ac9b9ac2b" />
-    <link rel="stylesheet" href="assets/visual-system.css?v=479b09ae49e3" />
-    <link rel="stylesheet" href="assets/product-page.css?v=158401cf0a7b" />
+    <link rel="stylesheet" href="assets/styles.css?v=126ab103770c" />
+    <link rel="stylesheet" href="assets/visual-system.css?v=3e8f1a24d3ef" />
+    <link rel="stylesheet" href="assets/product-page.css?v=4a9d85d271a0" />
   </head>
   <body>
-    <header class="header"><a class="logo" href="/">FERRAT<span>PRO</span></a><a class="header-catalog" href="/catalog.html">☰ Каталог</a><a class="phone" href="/#contacts">Контакты →</a><details class="mobile-navigation"><summary>Меню</summary><div><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a></div></details></header>
-    <main class="product-page">
-      <nav class="breadcrumbs" aria-label="Путь"><a href="/">Главная</a> / <a href="/catalog.html">Каталог</a> / Корзина</nav>
+    <header class="header">
+      <a class="logo" href="/">FERRAT<span>PRO</span></a>
+      <a class="header-catalog" href="/catalog.html">☰ Каталог</a>
+      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></nav>
+      <a class="phone" href="/#contacts">Контакты →</a>
+      <details class="mobile-navigation"><summary>Меню</summary><div><a href="/">Главная</a><a href="/catalog.html">Каталог</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></div></details>
+    </header>
+    <main class="product-page cart-page">
+      <nav class="breadcrumbs" aria-label="Путь"><a href="/">Главная</a><span> / </span><a href="/catalog.html">Каталог</a><span> / </span><span>Корзина</span></nav>
       <h1>Корзина</h1>
-      <p class="product-message">Корзина сохраняется только в этом браузере. Оформление заказа и онлайн-оплата пока не подключены. Наличие и итоговую стоимость нужно подтвердить у FerratPro.</p>
-      <div id="cart-items" class="cart-items" role="status">Загрузка…</div>
-      <p id="cart-total" class="product-price"></p>
-      <a class="button" href="/catalog.html">Вернуться в каталог</a>
+      <p class="product-message">Корзина сохраняется только в этом браузере. Цены тестовые, оформление заказа и онлайн-оплата пока не подключены. Наличие и итоговую стоимость нужно подтвердить у FerratPro.</p>
+      <div id="cart-items" class="cart-items" role="status" aria-live="polite">Загрузка…</div>
+      <div class="cart-summary">
+        <p id="cart-total" class="product-price"></p>
+        <p id="cart-note" class="cart-note"></p>
+      </div>
+      <div class="cart-actions">
+        <a class="button" href="/catalog.html">Продолжить покупки →</a>
+        <button type="button" id="cart-clear" class="cart-clear">Очистить корзину</button>
+      </div>
     </main>
     <footer>© FerratPro · Каталог деталей</footer>
-    <script src="assets/cart-page.js?v=d3bbe1eea34d" defer></script>
+    <script src="assets/catalog.js?v=51cc191853ab" defer></script>
+    <script src="assets/catalog-shared.js?v=d27a7131b6c7" defer></script>
+    <script src="assets/cart-page.js?v=1069c6c445de" defer></script>
   </body>
 </html>

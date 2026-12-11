@@ -12,7 +12,11 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1257503006-5.jpg",
       "assets/products/1257503006-6.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/prokladka-flantsa-priemnoy-truby-vyhlopnoy-sistemy-vaz-2113-2114-2115-1118-2170-2190-kalina-granta-1257503006/"
+    "ozonUrl": "https://www.ozon.ru/product/prokladka-flantsa-priemnoy-truby-vyhlopnoy-sistemy-vaz-2113-2114-2115-1118-2170-2190-kalina-granta-1257503006/",
+    "vehicles": ["vaz-2113", "vaz-2114", "vaz-2115", "vaz-1118", "vaz-2170", "vaz-2190", "kalina", "granta", "priora", "vesta", "largus", "xray"],
+    "years": [],
+    "dimensions": ["D50"],
+    "specs": [["Тип", "Прокладка фланца приёмной трубы"], ["Комплект", "Прокладка, гайки, болты"]]
   },
   {
     "id": "1315471318",
@@ -27,7 +31,11 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1315471318-5.jpg",
       "assets/products/1315471318-6.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/kronshteyn-krepleniya-pauka-8-klapanov-kronshteyn-priemnoy-truby-vaz-2108-21099-2110-2115-8-kl-1315471318/"
+    "ozonUrl": "https://www.ozon.ru/product/kronshteyn-krepleniya-pauka-8-klapanov-kronshteyn-priemnoy-truby-vaz-2108-21099-2110-2115-8-kl-1315471318/",
+    "vehicles": ["vaz-2108", "vaz-2109", "vaz-21099", "vaz-2110", "vaz-2111", "vaz-2112", "vaz-2113", "vaz-2114", "vaz-2115"],
+    "years": [],
+    "dimensions": [],
+    "specs": [["Тип", "Кронштейн приёмной трубы"], ["Двигатель", "8 клапанов"], ["Комплектация", "В сборе"]]
   },
   {
     "id": "1769611685",
@@ -39,7 +47,11 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1769611685-2.jpg",
       "assets/products/1769611685-3.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/podushka-krepleniya-glushitelya-ferrat-na-vaz-2170-71-72-k-t-4sht-chernyy-rezina-1769611685/"
+    "ozonUrl": "https://www.ozon.ru/product/podushka-krepleniya-glushitelya-ferrat-na-vaz-2170-71-72-k-t-4sht-chernyy-rezina-1769611685/",
+    "vehicles": ["vaz-2170", "vaz-2171", "vaz-2172"],
+    "years": [],
+    "dimensions": [],
+    "specs": [["Тип", "Подушка крепления глушителя"], ["Комплект", "4 шт."], ["Материал", "Резина"]]
   },
   {
     "id": "1769613290",
@@ -51,7 +63,11 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1769613290-2.jpg",
       "assets/products/1769613290-3.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/podushka-kreplenie-glushitelya-ferrat-na-vaz-2118-19-kalina-2-rezina-chernyy-1769613290/"
+    "ozonUrl": "https://www.ozon.ru/product/podushka-kreplenie-glushitelya-ferrat-na-vaz-2118-19-kalina-2-rezina-chernyy-1769613290/",
+    "vehicles": ["vaz-2118", "vaz-2119", "kalina"],
+    "years": [],
+    "dimensions": [],
+    "specs": [["Тип", "Подушка крепления глушителя"], ["Материал", "Резина"]]
   },
   {
     "id": "1640873686",
@@ -61,7 +77,11 @@ window.FERRAT_PRODUCTS = [
     "images": [
       "assets/products/1640873686-1.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/homut-krepleniya-glushitelya-s-koltsom-lada-kalina-priora-granta-vaz-1117-1119-2170-2190-lada-1640873686/"
+    "ozonUrl": "https://www.ozon.ru/product/homut-krepleniya-glushitelya-s-koltsom-lada-kalina-priora-granta-vaz-1117-1119-2170-2190-lada-1640873686/",
+    "vehicles": ["kalina", "priora", "granta", "vaz-1117", "vaz-1118", "vaz-1119", "vaz-2170", "vaz-2190"],
+    "years": [],
+    "dimensions": ["51 мм"],
+    "specs": [["Тип", "Хомут крепления с кольцом"], ["Диаметр трубы", "51 мм"]]
   },
   {
     "id": "1592518687",
@@ -76,7 +96,11 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1592518687-5.jpg",
       "assets/products/1592518687-6.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/bolt-m8h40-vysokoprochnyy-s-gaykami-3-shtuki-bolty-dlya-ustanovki-priemnoy-truby-vyhlopnoy-1592518687/"
+    "ozonUrl": "https://www.ozon.ru/product/bolt-m8h40-vysokoprochnyy-s-gaykami-3-shtuki-bolty-dlya-ustanovki-priemnoy-truby-vyhlopnoy-1592518687/",
+    "vehicles": ["vaz-2113", "vaz-2114", "vaz-2115", "vaz-1118", "vaz-2170", "vaz-2190", "kalina", "granta", "priora", "vesta", "largus", "xray"],
+    "years": [],
+    "dimensions": ["М8×40"],
+    "specs": [["Тип", "Болт с гайками"], ["Размер", "М8×40"], ["Комплект", "3 шт."]]
   },
   {
     "id": "1765997768",
@@ -87,11 +111,17 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1765997768-1.jpg",
       "assets/products/1765997768-2.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/remkomplekt-vyhlopnoy-sistemy-ferrat-dlya-lada-2110-1118-2170-2190-grafit-stal-metall-1765997768/"
+    "ozonUrl": "https://www.ozon.ru/product/remkomplekt-vyhlopnoy-sistemy-ferrat-dlya-lada-2110-1118-2170-2190-grafit-stal-metall-1765997768/",
+    "vehicles": ["vaz-2110", "vaz-1118", "vaz-2170", "vaz-2190"],
+    "years": [],
+    "dimensions": [],
+    "specs": [["Тип", "Ремкомплект выхлопной системы"], ["Материал", "Графит / сталь / металл"]]
   },
   {
+    // Ozon показывал у этой карточки путь категории вместо названия.
+    // Точное назначение детали нужно подтвердить у Заказчика.
     "id": "1647671731",
-    "name": "Автотовары > Автозапчасти > Выхлопная труба и составляющие",
+    "name": "Заглушка (пробка) выхлопной системы с медной шайбой",
     "price": "185 ₽",
     "oldPrice": null,
     "images": [
@@ -102,6 +132,15 @@ window.FERRAT_PRODUCTS = [
       "assets/products/1647671731-5.jpg",
       "assets/products/1647671731-6.jpg"
     ],
-    "ozonUrl": "https://www.ozon.ru/product/avtotovary-avtozapchasti-vyhlopnaya-truba-i-sostavlyayushchie-1647671731/"
+    "ozonUrl": "https://www.ozon.ru/product/avtotovary-avtozapchasti-vyhlopnaya-truba-i-sostavlyayushchie-1647671731/",
+    "vehicles": [],
+    "years": [],
+    "dimensions": [],
+    "specs": [["Тип", "Резьбовая заглушка"], ["Комплект", "Заглушка, медная шайба"]]
   }
 ];
+// Marketplace listings are ordinary catalog products: keep their section and
+// fitment, but do not import their prices, stock or identifiers into MySQL.
+window.FERRAT_PRODUCTS.forEach(product => {
+  product.category = 'Резинки, хомуты и крепёж';
+});

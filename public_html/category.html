@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Раздел каталога — FerratPro</title>
-    <link rel="stylesheet" href="assets/styles.css?v=873ac9b9ac2b" />
-    <link rel="stylesheet" href="assets/catalog-page.css?v=5c0c0dee5c57" />
-    <link rel="stylesheet" href="assets/visual-system.css?v=479b09ae49e3" />
+    <link rel="stylesheet" href="assets/styles.css?v=126ab103770c" />
+    <link rel="stylesheet" href="assets/visual-system.css?v=3e8f1a24d3ef" />
+    <link rel="stylesheet" href="assets/catalog-page.css?v=6251cc46b9f5" />
   </head>
   <body data-category-page="true">
     <header class="header">
@@ -18,8 +18,8 @@
         <input id="header-query" name="q" type="search" placeholder="Поиск по каталогу" />
         <button type="submit" aria-label="Искать">⌕</button>
       </form>
-      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a></nav>
-      <a class="phone" href="/#contacts">Контакты →</a>
+      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></nav>
+      <a class="phone" href="/cart.html">Корзина →</a>
       <details class="mobile-navigation"><summary>Меню</summary><div><a href="/">Главная</a><a href="/catalog.html">Каталог</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></div></details>
     </header>
     <main>
@@ -27,16 +27,34 @@
         <p class="eyebrow"><a href="/catalog.html">Каталог</a> / Категория</p>
         <h1 id="category-heading">Загружаем раздел…</h1>
         <p id="category-description">Товары раздела; уточняйте ассортимент и совместимость перед заказом.</p>
-        <p class="review-notice">Иллюстрация на карточках — обобщённая схема, не фото конкретной детали. Товары и цены требуют подтверждения FerratPro.</p>
+        <p class="review-notice">Цены на карточках тестовые и нужны для проверки оформления — они не являются предложением FerratPro. У товаров, которые уже есть на Ozon, работает переход на маркетплейс. У черновых позиций вместо фото показана обобщённая иллюстрация; ассортимент и совместимость требуют подтверждения.</p>
+        <nav class="category-chips" id="catalog-sections" aria-label="Разделы каталога"></nav>
       </section>
       <section class="catalog-workspace" aria-label="Товары категории">
         <form class="catalog-filters" id="catalog-filters" role="search">
+          <div class="filter-mobile-head">
+            <strong>Фильтры</strong>
+            <button type="button" id="catalog-filter-close" class="filter-close" aria-label="Закрыть фильтры">×</button>
+          </div>
           <label>Поиск по названию и параметрам<input id="catalog-query" type="search" placeholder="Название или размер" autocomplete="off" /></label>
           <label>Категория<select id="catalog-category"><option value="">Все категории</option></select></label>
           <label>Автомобиль<select id="catalog-vehicle"><option value="">Все автомобили</option></select></label>
           <button type="reset" class="reset-button">Сбросить фильтры</button>
+          <button type="button" id="catalog-filter-apply" class="filter-apply button">Показать товары</button>
         </form>
         <div class="catalog-results">
+          <div class="catalog-toolbar">
+            <button type="button" id="catalog-filter-toggle" class="filter-toggle" aria-controls="catalog-filters" aria-expanded="false">Фильтры</button>
+            <label class="sort-control">Сортировка
+              <select id="catalog-sort">
+                <option value="name">По названию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="category">По разделу</option>
+              </select>
+            </label>
+          </div>
+          <p id="catalog-notice" class="catalog-notice" role="status" hidden></p>
           <p id="catalog-count" role="status" aria-live="polite">Загрузка каталога…</p>
           <div class="review-grid" id="catalog-grid"></div>
           <button class="button load-more" id="catalog-more" type="button" hidden>Показать ещё</button>
@@ -45,6 +63,8 @@
     </main>
     <footer>© FerratPro · Каталог деталей · <a href="/catalog.html">Все разделы</a></footer>
     <script src="assets/scroll-reveal.js?v=b84036007d77" defer></script>
-    <script src="assets/catalog-page.js?v=ffe75a3d97aa" defer></script>
+    <script src="assets/catalog.js?v=51cc191853ab" defer></script>
+    <script src="assets/catalog-shared.js?v=d27a7131b6c7" defer></script>
+    <script src="assets/catalog-page.js?v=c6d1f39745b1" defer></script>
   </body>
 </html>

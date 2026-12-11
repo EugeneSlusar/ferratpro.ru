@@ -5,42 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Товар — FerratPro</title>
-    <link rel="stylesheet" href="assets/styles.css?v=873ac9b9ac2b" />
-    <link rel="stylesheet" href="assets/visual-system.css?v=479b09ae49e3" />
-    <link rel="stylesheet" href="assets/product-page.css?v=158401cf0a7b" />
+    <link rel="stylesheet" href="assets/styles.css?v=126ab103770c" />
+    <link rel="stylesheet" href="assets/visual-system.css?v=3e8f1a24d3ef" />
+    <link rel="stylesheet" href="assets/product-page.css?v=4a9d85d271a0" />
   </head>
   <body>
     <header class="header">
       <a class="logo" href="/">FERRAT<span>PRO</span></a>
       <a class="header-catalog" href="/catalog.html">☰ Каталог</a>
-      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a></nav>
+      <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></nav>
       <a class="phone" href="/cart.html">Корзина →</a>
       <details class="mobile-navigation"><summary>Меню</summary><div><a href="/">Главная</a><a href="/catalog.html">Каталог</a><a href="/selection-guide.html">Как подобрать</a><a href="/#contacts">Контакты</a><a href="/cart.html">Корзина</a></div></details>
     </header>
     <main class="product-page">
-      <nav class="breadcrumbs" aria-label="Путь"><a href="/">Главная</a><span> / </span><a href="/catalog.html">Каталог</a><span> / </span><span id="product-crumb">Товар</span></nav>
+      <nav class="breadcrumbs" aria-label="Путь"><a href="/">Главная</a><span> / </span><a href="/catalog.html">Каталог</a><span> / </span><a id="product-category-link" href="/catalog.html">Раздел</a><span> / </span><span id="product-crumb">Товар</span></nav>
       <p class="product-message" id="product-message" role="status">Загружаем карточку…</p>
       <article id="product-content" hidden>
         <p class="eyebrow" id="product-category"></p>
         <h1 id="product-title"></h1>
         <div class="product-layout">
           <div class="product-media">
-            <img src="assets/visual/category-exhaust.webp?v=e9c2e8381847" alt="" width="1200" height="900" />
-            <span class="product-media-placeholder">Фото товара ожидается</span>
-            <p>Концептуальная иллюстрация категории. Не фотография этого товара.</p>
+            <div class="product-gallery-main">
+              <img id="product-main-image" src="assets/visual/category-exhaust.webp?v=e9c2e8381847" alt="" width="1200" height="900" />
+              <button type="button" id="gallery-previous" class="gallery-arrow previous" aria-label="Предыдущее фото" hidden>‹</button>
+              <button type="button" id="gallery-next" class="gallery-arrow next" aria-label="Следующее фото" hidden>›</button>
+              <span id="gallery-count" class="gallery-count" hidden></span>
+            </div>
+            <div id="product-thumbs" class="product-thumbs"></div>
+            <p id="product-media-note">Фотографии товара.</p>
           </div>
           <aside class="product-offer">
             <span class="review-status" id="product-status"></span>
             <p class="product-sku" id="product-sku"></p>
-            <p class="product-price" id="product-price"></p>
+            <div class="product-price-row">
+              <p class="product-price" id="product-price"></p>
+              <small id="product-price-note"></small>
+            </div>
             <p id="product-availability"></p>
             <label class="quantity-label" for="product-quantity">Количество
               <input id="product-quantity" type="number" min="1" max="99" value="1" inputmode="numeric" />
             </label>
-            <button type="button" id="add-to-cart" class="button" disabled>Добавить в корзину</button>
+            <button type="button" id="add-to-cart" class="button">Добавить в корзину</button>
             <p id="cart-message" role="status"></p>
-            <a href="/cart.html">Перейти в корзину →</a>
-            <p class="product-disclaimer">Ассортимент и применимость черновых позиций требуют подтверждения. Заказ и онлайн-оплата пока не доступны.</p>
+            <a class="product-cart-link" href="/cart.html">Перейти в корзину →</a>
+            <a id="product-ozon" class="product-ozon-link" href="#" target="_blank" rel="noopener" hidden>На Ozon ↗</a>
+            <p class="product-disclaimer">Цена на сайте тестовая и не является предложением. Заказ и онлайн-оплата через сайт пока не подключены.</p>
           </aside>
         </div>
         <div class="product-information">
@@ -52,6 +61,8 @@
       </article>
     </main>
     <footer>© FerratPro · Каталог деталей · <a href="/catalog.html">Вернуться к каталогу</a></footer>
-    <script src="assets/product-page.js?v=f9833e8c67c8" defer></script>
+    <script src="assets/catalog.js?v=51cc191853ab" defer></script>
+    <script src="assets/catalog-shared.js?v=d27a7131b6c7" defer></script>
+    <script src="assets/product-page.js?v=181ba833cdad" defer></script>
   </body>
 </html>

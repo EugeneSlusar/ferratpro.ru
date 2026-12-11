@@ -45,9 +45,12 @@
     .then(products => {
       const byCategory = new Map();
       const byVehicle = new Map();
-      for (const product of products) {
+      const merged = new Map();
+      for (const product of products) merged.set(String(product.id), product);
+      for (const product of window.FERRAT_PRODUCTS || []) merged.set(String(product.id), product);
+      for (const product of merged.values()) {
         byCategory.set(product.category, (byCategory.get(product.category) || 0) + 1);
-        for (const code of product.vehicles) byVehicle.set(code, (byVehicle.get(code) || 0) + 1);
+        for (const code of product.vehicles || []) byVehicle.set(code, (byVehicle.get(code) || 0) + 1);
       }
       categories.replaceChildren(...[...byCategory.entries()]
         .sort((a,b) => b[1] - a[1])

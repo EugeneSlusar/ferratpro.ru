@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="FerratPro — производство и подбор деталей выхлопной системы для LADA в Тольятти." />
     <title>FerratPro — детали выхлопной системы для LADA</title>
-    <link rel="stylesheet" href="assets/styles.css?v=873ac9b9ac2b" />
+    <link rel="stylesheet" href="assets/styles.css?v=126ab103770c" />
     <link rel="stylesheet" href="assets/home-structure.css?v=151be2a799df" />
-    <link rel="stylesheet" href="assets/visual-system.css?v=479b09ae49e3" />
+    <link rel="stylesheet" href="assets/visual-system.css?v=3e8f1a24d3ef" />
   </head>
   <body>
     <header class="header">
@@ -78,13 +78,6 @@
         <div id="home-models" class="home-models"></div>
       </section>
 
-      <section id="marketplace" class="section">
-        <p class="eyebrow">УЖЕ В ПРОДАЖЕ</p><h2>Товары Ferrat на Ozon</h2>
-        <p class="catalog-intro">Это снимок восьми карточек Ozon от 25.11.2026, без автоматического обновления цен и наличия. Актуальные условия проверяйте на Ozon. Нажмите на фото, чтобы листать изображения.</p>
-        <div id="product-grid" class="product-grid"></div>
-        <p class="placeholder">Цены на маркетплейсе могут меняться. Актуальная цена и наличие — на Ozon.</p>
-      </section>
-
       <section class="section support-section">
         <div>
           <p class="eyebrow">ПОЛЕЗНО ЗНАТЬ</p><h2>Что проверить перед выбором детали</h2>
@@ -125,45 +118,13 @@
       <div><strong class="footer-brand">FERRAT<span>PRO</span></strong><p>Каталог деталей выхлопной системы. Наличие, применимость и условия продажи уточняйте перед заказом.</p></div>
       <nav aria-label="Каталог и подбор"><strong>Каталог</strong><a href="catalog.html">Все товары</a><a href="selection-guide.html">Как проверить совместимость</a><a href="cart.html">Корзина</a></nav>
       <nav aria-label="Информация"><strong>Информация</strong><a href="#production">О подходе к подбору</a><a href="#wholesale">Для СТО и опта</a><a href="#contacts">Контакты (готовятся)</a></nav>
-      <small>© FerratPro · Тестовая версия сайта. Заявки и оплата через сайт пока недоступны.</small>
+      <small>© FerratPro · Каталог деталей · Оформление заказа через сайт не подключено.</small>
     </footer>
-    <script src="assets/catalog.js?v=e6e9dac04ff7"></script>
+    <script src="assets/catalog.js?v=51cc191853ab" defer></script>
+    <script src="assets/catalog-shared.js?v=d27a7131b6c7" defer></script>
     <script src="assets/scroll-reveal.js?v=b84036007d77" defer></script>
-    <script src="assets/home-catalog.js?v=a91e9804b85a" defer></script>
+    <script src="assets/home-catalog.js?v=5a853f06a624" defer></script>
     <script src="assets/hero-slideshow.js?v=eddc22071dc2" defer></script>
     <script src="assets/hero-xray.js?v=e22574a03032" defer></script>
-    <script>
-      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
-      const productGrid = document.querySelector('#product-grid');
-      productGrid.innerHTML = window.FERRAT_PRODUCTS.map((product, productIndex) => `
-        <article class="product-card">
-          <div class="product-gallery" data-gallery="${productIndex}">
-            <img src="${product.images[0]}" alt="${escapeHtml(product.name)}" loading="lazy" />
-            ${product.images.length > 1 ? `<button class="gallery-button previous" aria-label="Предыдущее фото">‹</button><button class="gallery-button next" aria-label="Следующее фото">›</button><span class="gallery-count">1 / ${product.images.length}</span>` : ''}
-          </div>
-          <div class="product-body">
-            <p class="article">Артикул Ozon: ${product.id}</p>
-            <h3>${escapeHtml(product.name)}</h3>
-            <div class="prices"><strong>${product.price}</strong><small>цена на 25.11.2026</small></div>
-            <a class="ozon-link" href="${product.ozonUrl}" target="_blank" rel="noopener">Купить на Ozon ↗</a>
-          </div>
-        </article>`).join('');
-
-      document.querySelectorAll('.product-gallery').forEach(gallery => {
-        const product = window.FERRAT_PRODUCTS[gallery.dataset.gallery];
-        if (product.images.length < 2) return;
-        let current = 0;
-        const image = gallery.querySelector('img');
-        const count = gallery.querySelector('.gallery-count');
-        const show = step => {
-          current = (current + step + product.images.length) % product.images.length;
-          image.src = product.images[current];
-          count.textContent = `${current + 1} / ${product.images.length}`;
-        };
-        gallery.querySelector('.previous').addEventListener('click', () => show(-1));
-        gallery.querySelector('.next').addEventListener('click', () => show(1));
-      });
-
-    </script>
   </body>
 </html>
