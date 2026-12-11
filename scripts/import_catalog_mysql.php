@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS catalog_products (
   dimensions_json JSON NOT NULL,
   specs_json JSON NOT NULL,
   years_json JSON NOT NULL,
+  images_json JSON NULL,
   ferrat_sku VARCHAR(100) NULL UNIQUE,
   source_sku VARCHAR(120) NULL,
   source_url VARCHAR(1000) NULL,

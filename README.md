@@ -77,6 +77,10 @@ Ozon может менять цены и персонализировать их
 
 - `public_html/index.html` — главная страница;
 - `public_html/catalog.html` — предварительный каталог с поиском и фильтрами;
+- `public_html/plan/admin.php` — закрытая админка товаров: название, описание, цена и фотографии;
+- `public_html/api/admin.php` — сохранение изменений и загрузка фотографий;
+- `public_html/api/product-image.php` — выдача загруженных фотографий из приватной папки;
+- `storage/product-images/` — загруженные фотографии вне `public_html` (в Git не попадают);
 - `public_html/assets/catalog-review.json` — обезличенные черновые карточки без цен, наличия, фотографий и артикулов конкурента;
 
 Каталог для согласования строится из локального CSV: `python3 scripts/build_public_catalog.py`.

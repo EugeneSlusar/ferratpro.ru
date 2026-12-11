@@ -50,6 +50,7 @@
     const article = document.createElement('article');
     article.className = 'review-card product-card';
     article.dataset.productId = product.id;
+    article.dataset.adminEditable = product.source === 'ozon' ? '0' : '1';
 
     const media = document.createElement('a');
     media.className = 'review-visual';
@@ -95,7 +96,12 @@
     titleLink.href = productUrl(product);
     titleLink.textContent = product.name;
     titleLink.title = product.name;
+    titleLink.dataset.adminField = 'name';
     title.append(titleLink);
+
+    const sku = document.createElement('p');
+    sku.className = 'card-sku';
+    sku.textContent = product.sku ? 'Артикул: ' + product.sku : 'Артикул уточняется';
 
     const fit = document.createElement('p');
     fit.className = 'card-meta';
@@ -113,6 +119,7 @@
     price.className = 'card-price';
     const amount = document.createElement('strong');
     amount.textContent = catalog.money(product.price_rub);
+    amount.dataset.adminField = 'price';
     const priceNote = document.createElement('small');
     priceNote.textContent = product.price_is_demo ? 'тестовая цена' : 'цена FerratPro';
     price.append(amount, priceNote);
@@ -130,7 +137,7 @@
     details.textContent = 'Подробнее →';
     actions.append(cartButton, details);
 
-    body.append(categoryLink, title, fit, dimensions);
+    body.append(categoryLink, title, sku, fit, dimensions);
     if (!product.approved && !product.marketplace) {
       const status = document.createElement('span');
       status.className = 'review-status';

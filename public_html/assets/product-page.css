@@ -56,6 +56,7 @@
 .cart-name { display:block; color:#202624; font-weight:bold; line-height:1.35; text-decoration:none; overflow-wrap:anywhere; }
 .cart-name:hover { text-decoration:underline; }
 .cart-meta { margin:6px 0 0; color:#617168; font-size:12px; }
+.cart-sku { margin:4px 0 0; color:#758078; font-size:11px; font-variant-numeric:tabular-nums; }
 .cart-quantity { display:flex; align-items:center; gap:4px; }
 .cart-quantity button { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid #b8c2ba; border-radius:8px; background:#fff; color:#202624; font:normal 18px/1 Arial,sans-serif; cursor:pointer; }
 .cart-quantity button:hover { border-color:#526057; background:#f4f7f2; }

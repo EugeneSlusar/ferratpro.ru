@@ -40,6 +40,8 @@
     document.querySelector('#product-crumb').textContent = product.name;
     document.querySelector('#product-category').textContent = product.category;
     document.querySelector('#product-title').textContent = product.name;
+    content.dataset.productId = product.id;
+    content.dataset.adminEditable = product.source === 'ozon' ? '0' : '1';
 
     const categoryLink = document.querySelector('#product-category-link');
     categoryLink.textContent = product.category;
@@ -74,6 +76,7 @@
       dd.textContent = value;
       specs.append(dt, dd);
     };
+    addSpec('Артикул FerratPro', product.sku || 'Уточняется');
     addSpec('Раздел', product.category);
     addSpec('Размеры', product.dimensions.length ? product.dimensions.join(' · ') : 'Уточняются');
     for (const [label, value] of product.specs) addSpec(label, value);
@@ -84,10 +87,11 @@
     const previous = document.querySelector('#gallery-previous');
     const next = document.querySelector('#gallery-next');
     const counter = document.querySelector('#gallery-count');
-    const images = product.images.length ? product.images : ['assets/visual/category-exhaust.webp'];
+    let images = [];
     let current = 0;
 
     function show(index) {
+      if (!images.length) return;
       current = (index + images.length) % images.length;
       mainImage.src = images[current];
       mainImage.alt = product.name;
@@ -97,38 +101,44 @@
       }
     }
 
-    mainImage.src = images[0];
-    mainImage.alt = product.name;
-    if (!product.images.length) {
-      mainImage.classList.add('is-placeholder');
-      mediaNote.textContent = 'Концептуальная иллюстрация раздела. Фотография товара ожидается.';
-    } else {
-      mediaNote.textContent = product.images.length > 1
-        ? `Фотографии товара, ${product.images.length} шт.`
-        : 'Фотография товара.';
-      for (const [index, src] of images.entries()) {
-        const thumb = document.createElement('button');
-        thumb.type = 'button';
-        thumb.className = 'product-thumb';
-        thumb.setAttribute('aria-label', `Показать фото ${index + 1}`);
-        const image = document.createElement('img');
-        image.src = src;
-        image.alt = '';
-        image.loading = 'lazy';
-        thumb.append(image);
-        thumb.addEventListener('click', () => show(index));
-        thumbs.append(thumb);
+    function setImages(nextImages) {
+      const hasPhotos = Array.isArray(nextImages) && nextImages.length > 0;
+      images = hasPhotos ? [...nextImages] : ['assets/visual/category-exhaust.webp'];
+      thumbs.replaceChildren();
+      mainImage.classList.toggle('is-placeholder', !hasPhotos);
+
+      if (!hasPhotos) {
+        mediaNote.textContent = 'Концептуальная иллюстрация раздела. Фотография товара ожидается.';
+      } else {
+        mediaNote.textContent = images.length > 1
+          ? `Фотографии товара, ${images.length} шт.`
+          : 'Фотография товара.';
+        for (const [index, src] of images.entries()) {
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = 'product-thumb';
+          thumb.setAttribute('aria-label', `Показать фото ${index + 1}`);
+          const image = document.createElement('img');
+          image.src = src;
+          image.alt = '';
+          image.loading = 'lazy';
+          thumb.append(image);
+          thumb.addEventListener('click', () => show(index));
+          thumbs.append(thumb);
+        }
       }
+
+      const many = hasPhotos && images.length > 1;
+      previous.hidden = !many;
+      next.hidden = !many;
+      counter.hidden = !many;
+      show(0);
     }
 
-    if (images.length > 1) {
-      previous.hidden = false;
-      next.hidden = false;
-      counter.hidden = false;
-      previous.addEventListener('click', () => show(current - 1));
-      next.addEventListener('click', () => show(current + 1));
-    }
-    show(0);
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    setImages(product.images);
+    window.FerratProductView = { id: product.id, setImages };
 
     const ozon = document.querySelector('#product-ozon');
     if (product.ozonUrl) {

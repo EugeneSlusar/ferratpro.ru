@@ -24,7 +24,7 @@ try {
     // Whitelist public fields. Source prices/SKUs and exact stock stay private.
     $products = $db->query(<<<'SQL'
 SELECT p.id, p.name, p.description, p.dimensions_json, p.specs_json, p.years_json,
-       p.approval_status, p.ferrat_sku, p.price_rub, p.stock_quantity,
+       p.images_json, p.approval_status, p.ferrat_sku, p.price_rub, p.stock_quantity,
        c.name AS category
 FROM catalog_products p
 JOIN catalog_categories c ON c.id = p.category_id
@@ -54,13 +54,17 @@ SQL)->fetchAll();
             'years' => json_decode($product['years_json'], true, 512, JSON_THROW_ON_ERROR),
             'dimensions' => json_decode($product['dimensions_json'], true, 512, JSON_THROW_ON_ERROR),
             'specs' => json_decode($product['specs_json'], true, 512, JSON_THROW_ON_ERROR),
+            'images' => $product['images_json'] ? json_decode($product['images_json'], true, 512, JSON_THROW_ON_ERROR) : [],
             'approved' => $product['approval_status'] === 'approved',
-            'sku' => $product['approval_status'] === 'approved' ? $product['ferrat_sku'] : null,
-            'price_rub' => $product['approval_status'] === 'approved' && $product['price_rub'] !== null
-                ? (float)$product['price_rub'] : null,
+            // ferrat_sku is our own article; source_sku never leaves the database.
+            'sku' => $product['ferrat_sku'],
+            // A price entered by the manager is FerratPro's draft price. Source
+            // prices stay private; the browser marks demo prices separately.
+            'price_rub' => $product['price_rub'] !== null ? (float)$product['price_rub'] : null,
             'available' => $product['approval_status'] === 'approved'
                 && $product['price_rub'] !== null && (float)$product['price_rub'] > 0
                 && $product['stock_quantity'] !== null && (int)$product['stock_quantity'] > 0,
+            'source' => 'db',
         ];
     }
     echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);

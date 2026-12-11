@@ -43,7 +43,10 @@
     meta.textContent = product.vehicles.length
       ? 'Применимость: ' + product.vehicles.map(code => catalog.modelName(code)).join(', ')
       : 'Применимость уточняется';
-    info.append(category, name, meta);
+    const sku = document.createElement('p');
+    sku.className = 'cart-sku';
+    sku.textContent = product.sku ? 'Артикул: ' + product.sku : 'Артикул уточняется';
+    info.append(category, name, sku, meta);
 
     const quantityBox = document.createElement('div');
     quantityBox.className = 'cart-quantity';

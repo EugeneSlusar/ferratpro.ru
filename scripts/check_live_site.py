@@ -23,6 +23,10 @@ paths = (
     "/assets/visual/hero-vladikavkaz.webp",
     "/assets/hero-slideshow.js",
     "/assets/hero-xray.js",
+    "/assets/admin.css",
+    "/assets/admin-core.js",
+    "/assets/admin-inline.js",
+    "/assets/admin-page.js",
 )
 
 for path in paths:
@@ -43,6 +47,10 @@ if not isinstance(products, list) or not products:
 private = {"source_sku", "source_url", "source_price_rub", "stock_quantity"}
 if any(private.intersection(item) for item in products):
     raise SystemExit("Private catalog fields exposed in the public API")
-if any(not item["approved"] and (item["price_rub"] is not None or item["available"]) for item in products):
-    raise SystemExit("Draft products expose a price or cart availability")
+if any(item.get("sku") and not str(item["sku"]).startswith("FR-") for item in products):
+    raise SystemExit("A product has a non-FerratPro SKU")
+if any(not isinstance(item.get("images"), list) for item in products):
+    raise SystemExit("Catalog API did not return image lists")
+if any(not item["approved"] and (item["available"] or item.get("stock_quantity") not in (None, 0)) for item in products):
+    raise SystemExit("Draft products expose cart availability")
 print(f"Catalog API: {len(products)} products, {sum(len(item['vehicles']) for item in products)} fitments")

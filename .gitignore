@@ -1,8 +1,10 @@
 .env
 .env.*
 !.env.example
+__pycache__/
 *.service-account.json
 credentials/
 secrets/
+storage/product-images/
 documents/Номенклатура_FerratPro_черновик_для_согласования.csv
 documents/Номенклатура_FerratPro_черновик_для_согласования.json
